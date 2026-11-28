@@ -1,0 +1,33 @@
+# Dependencies
+node_modules
+server/node_modules
+
+# Dev/build artifacts
+dist
+.vite
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Version control
+.git
+.gitignore
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# Logs
+*.log
+npm-debug.log*
+
+# Server (not needed for frontend-only build)
+server/prisma/*.db
+server/prisma/*.db-journal
+server/uploads
