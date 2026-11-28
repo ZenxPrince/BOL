@@ -1,119 +1,202 @@
-# CivicFix — Civic Issue Reporting Platform
+# BOL — Voice × Map
 
-A civic issue reporting platform built with React 18 + Vite + Tailwind CSS. Citizens report local infrastructure problems, track their status, and engage with the community — backed by AI-powered tools.
+> **Speak. Pin. Report.**
+>
+> A voice-first, location-aware platform for reporting and tracking everyday public infrastructure problems.
 
-Built as part of the **Design Thinking and Innovation** course at Bennett University, 2025.
+BOL is a reporting and tracking prototype built around a simple idea: documenting everyday problems in our surroundings should be easier, more intuitive and more accessible.
 
----
-
-## Tech Stack
-
-- **Frontend**: React 18, Vite, Tailwind CSS
-- **Routing**: React Router v6
-- **Maps**: Leaflet + React Leaflet + Nominatim (free, no API key)
-- **Icons**: Lucide React
-- **State / Persistence**: React Context + localStorage
-- **AI Features**: Rule-based simulator (works offline, no API key needed)
-- **Fonts**: Syne (display) + DM Sans (body) via Google Fonts
+Designed with voice-first interaction and location-aware reporting at its core, BOL brings issue reporting, community engagement, tracking and analytical tools into one interface. It explores how speaking instead of typing can reduce friction, particularly for people more comfortable communicating in their native language.
 
 ---
 
-## Getting Started
+## The Problem
 
-```bash
-# Install dependencies
-npm install
+Potholes, overflowing waste, damaged streetlights, drainage problems and other public infrastructure issues are easy to notice but often unnecessarily difficult to report.
 
-# Run dev server
-npm run dev
+Existing reporting experiences can be fragmented, text-heavy or intimidating to navigate. Language barriers, complicated forms and a lack of visible tracking can discourage people from participating in improving their surroundings.
 
-# Build for production
-npm run build
-```
+BOL explores a more approachable way to document, locate and follow these problems.
 
-The app runs at `http://localhost:5173` by default.
+## The Idea
 
----
+**Speak. Pin. Report.**
 
-## Demo Accounts
+BOL combines voice input, issue categorization, location mapping, community interaction and reporting tools into a unified interface.
 
-| Role    | Email               | Password  |
-|---------|---------------------|-----------|
-| Citizen | arjun@example.com   | password  |
-| Admin   | admin@civicfix.in   | admin123  |
+Rather than treating reporting as a lengthy administrative process, BOL focuses on making the experience straightforward:
 
-> Admins cannot self-register. Admin accounts are pre-seeded only.  
-> Citizens register normally via the Register page.
+- Describe the problem.
+- Identify where it happened.
+- Submit a structured report.
+- Explore reported issues.
+- Follow their status.
+
+### Voice as an Accessibility Layer
+
+BOL explores voice-first reporting to reduce dependence on typing and text-heavy interaction.
+
+The idea is particularly relevant in a multilingual country like India, where people may feel more comfortable describing a problem in their native language than navigating an interface primarily designed around written text.
+
+Voice input and language support depend on browser and implementation capabilities.
 
 ---
 
 ## Features
 
-### Phase 1 — Core Reporting
+### Phase 1 — Reporting & Community Engagement
 
-- **4-step report wizard**: Category → Details → Location → Review
-- **Photo upload** with AI auto-analysis (problem type, severity, confidence)
-- **Voice input** via Web Speech API — transcript cleaned by AI
-- **AI Issue Analysis** — suggests category, severity, urgency, responsible department, and generates a formal complaint letter
-- **Real GPS location** — `Use My Location` button using `navigator.geolocation`, Nominatim reverse geocoding, draggable Leaflet map marker that re-geocodes on drag
-- **Issue Feed** — sortable by newest / most upvoted / trending, AI-powered natural language search
-- **Status tracking** — Reported → In Review → In Progress → Resolved / Rejected
-- **Upvotes and comments** per issue
+- **Multi-step reporting workflow** — Structured issue reporting through Category → Details → Location → Review.
+- **Photo uploads** — Attach images to reports, with prototype analysis for problem type, severity and confidence.
+- **Voice input** — Describe problems through browser speech recognition where supported.
+- **Simulated AI analysis** — Generate suggested categories, severity, urgency, responsible departments and complaint text.
+- **GPS location** — Detect the user's location through browser geolocation.
+- **Interactive location selection** — Select and adjust locations using an interactive Leaflet map.
+- **Address lookup** — Reverse geocoding through Nominatim.
+- **Issue feed** — Explore reports with sorting for newest, most upvoted and trending.
+- **Natural-language feed search** — Search and explore reports through the prototype's search functionality.
+- **Issue status tracking** — Follow issue states through Reported → In Review → In Progress → Resolved / Rejected.
+- **Community interaction** — Upvote reports and participate through comments.
 
-### Phase 2 — Admin & AI Insights
+### Phase 2 — Administration & Insights
 
-- **Admin Dashboard** — full issue management table (search, filter, status updates with notes)
-- **AI City Health Score** — circular progress indicator, narrative, label (Poor/Fair/Good/Excellent)
-- **Priority Actions** — 5-item ranked admin action list
-- **Problem Hotspots** — top 3 problem areas by issue density
-- **Sentiment Pulse** — overall citizen sentiment + frustrated complaint list + suggested response
-- **AI Resolution Suggester** — per-issue: root cause, action plan, department, budget range, draft citizen response
-- **Letter Generator** — formal complaint drafting in Indian government format, Hindi translation, PDF download, WhatsApp share
-- **AI City Predictor** (Landing page) — enter any locality to get civic score, top issues, monsoon risks
-- **Notifications** — in-app alerts on status changes, mark as read
-- **User Profile** — reported issues, resolved count, earned badges
+- **Admin dashboard** — Search, filter and manage reports through an administrative interface.
+- **Status management** — Update issue statuses and add administrative notes.
+- **Area Health Score** — Prototype area-health visualization with a score, narrative and classification.
+- **Priority actions** — Ranked suggestions for potential actions.
+- **Problem hotspots** — Visualize areas with concentrated issue reporting.
+- **Sentiment Pulse** — Explore sentiment summaries and complaint-related insights.
+- **Resolution suggestions** — Simulated suggestions for root causes, action plans, departments, budget ranges and responses.
+- **Complaint letter generation** — Generate structured complaint letters in an Indian administrative format.
+- **Hindi translation** — Translation functionality within the complaint-letter workflow.
+- **PDF export** — Download generated complaint letters as PDFs.
+- **WhatsApp sharing** — Share generated complaint content through supported sharing links.
+- **AI Area Predictor** — Prototype locality-based insights, issue summaries and monsoon-risk suggestions.
+- **Notifications** — In-app status-related alerts with read-state functionality.
+- **User profiles** — Track reports, resolved issues and earned badges.
 
-### Phase 3 — Polish & Demo-Ready
+### Phase 3 — Experience & Usability
 
-- **Duplicate Issue Warning Modal** — on submit, checks if the same category was filed in the last 7 days
-- **AI Duplicate Detector** — title/description similarity check on step 3 of the report wizard
-- **Impact Section on Profile** — citizen rank badge (Newcomer → Active Citizen → Community Hero → City Champion)
-- **Enhanced Status Timeline** — icon per status, timestamp, admin note, pulsing current-status ring
-- **Copy Link + Print Report** buttons on every issue detail page
-- **Redesigned Login/Register** — dark navy card design, Citizen/Admin pill toggle
-- **Clean Feed empty state** — "No issues yet. Be the first to report one!"
+- **Duplicate report warnings** — Detect potential duplicate reports within the prototype's defined reporting window.
+- **Duplicate detection** — Compare report text and titles for potential similarity.
+- **User impact profile** — Progression and activity badges.
+- **Status timelines** — Visual reporting history, timestamps, notes and status indicators.
+- **Copy report links** — Share individual issue pages.
+- **Print support** — Print issue details.
+- **Role-oriented interfaces** — Citizen and administrator login and registration experience.
+- **Empty-state guidance** — Clear interface messaging when no reports are available.
+
+---
+
+## Technology Stack
+
+| Technology | Role |
+|---|---|
+| React 18 | Frontend interface |
+| Vite | Development and build tooling |
+| Tailwind CSS | Styling |
+| React Router v6 | Application navigation |
+| Leaflet | Interactive mapping |
+| React Leaflet | React integration for maps |
+| Nominatim | Geocoding and reverse geocoding |
+| Lucide React | Icons |
+| React Context | Application-wide state |
+| localStorage | Browser-side persistence |
+| Web Speech API | Voice input where supported |
+| Rule-based simulator | Simulated AI analysis and suggestions |
+| Syne | Display typography |
+| DM Sans | Body typography |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/ZenxPrince/BOL
+cd BOL
+npm install
+npm run dev
+```
+
+The development server typically runs at:
+
+```text
+http://localhost:5173
+```
+
+### Production Build
+
+```bash
+npm run build
+```
 
 ---
 
 ## Project Structure
 
-```
+```text
 src/
-├── components/       # Navbar, IssueCard, AIBadge, AIChatbot, Toast, etc.
-├── context/          # AppContext — global state (issues, users, auth)
-├── lib/              # claude.js — AI simulator (rule-based, works offline)
-├── pages/            # Landing, Login, Register, Feed, ReportIssue,
-│                     # IssueDetail, AdminDashboard, Profile, Notifications,
-│                     # LetterGenerator
-└── utils/            # helpers.js — CATEGORIES, STATUS_CONFIG, timeAgo
+├── components/
+│   ├── Navbar
+│   ├── IssueCard
+│   ├── AIBadge
+│   ├── AIChatbot
+│   ├── Toast
+│   └── ...
+├── context/
+│   └── AppContext
+├── lib/
+│   └── AI simulator
+├── pages/
+│   ├── Landing
+│   ├── Login
+│   ├── Register
+│   ├── Feed
+│   ├── ReportIssue
+│   ├── IssueDetail
+│   ├── AdminDashboard
+│   ├── Profile
+│   ├── Notifications
+│   └── LetterGenerator
+└── utils/
+    └── helpers
 ```
 
 ---
 
-## Team
+## Prototype Limitations
 
-Made by students of Bennett University for the DTI course, 2025.
+BOL is a hackathon prototype designed to demonstrate a voice-first reporting experience.
+
+- AI-related functionality is simulated through rule-based logic rather than a live AI model in the documented implementation.
+- Browser-side persistence is used where implemented through localStorage.
+- Map and geocoding functionality may rely on external services.
+- Voice recognition availability and supported languages depend on the browser and device.
+- BOL does not currently represent a verified integration with government authorities or official grievance-management systems.
+
+The prototype demonstrates an interface and workflow, not an operational government infrastructure platform.
+
+---
+
+## Builder
+
+**Prince Vyas**
+
+Independently built, integrated and designed for the hackathon.
 
 ---
 
-## 🐳 Docker — Run with one command
+## Why BOL?
 
-```bash
-docker compose up --build
-```
+Problems in our surroundings are easy to see. Reporting them should be approachable.
 
-Then open **http://localhost:3000**
+BOL explores how voice, maps and accessible interfaces can help people turn everyday observations into structured reports — without making the process unnecessarily complicated.
 
-> No `.env` file or API keys required. All AI features use a built-in offline simulator.
-
----
+> **Speak. Pin. Report.**
