@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Camera, Bell, BarChart3, ArrowRight, ChevronRight, Sparkles, Loader } from 'lucide-react';
 import { askClaude } from '../lib/claude';
