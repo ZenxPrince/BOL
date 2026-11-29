@@ -1,119 +1,314 @@
-# CivicFix — Civic Issue Reporting Platform
+# BOL — Voice-First Civic Reporting | Every Voice Leaves a Mark
 
-A civic issue reporting platform built with React 18 + Vite + Tailwind CSS. Citizens report local infrastructure problems, track their status, and engage with the community — backed by AI-powered tools.
+<p align="center">
+  <strong>Speak. Pin. Report.</strong>
+</p>
 
-Built as part of the **Design Thinking and Innovation** course at Bennett University, 2025.
+<p align="center">
+  A voice-first, location-aware civic reporting prototype built to simplify how people document everyday urban infrastructure problems.
+</p>
 
----
-
-## Tech Stack
-
-- **Frontend**: React 18, Vite, Tailwind CSS
-- **Routing**: React Router v6
-- **Maps**: Leaflet + React Leaflet + Nominatim (free, no API key)
-- **Icons**: Lucide React
-- **State / Persistence**: React Context + localStorage
-- **AI Features**: Rule-based simulator (works offline, no API key needed)
-- **Fonts**: Syne (display) + DM Sans (body) via Google Fonts
+<p align="center">
+  <a href="https://zenxprince.github.io/BOL/">Live Application</a> ·
+  <a href="https://github.com/ZenxPrince/BOL">Source Repository</a>
+</p>
 
 ---
 
-## Getting Started
+## Overview
+
+**BOL** is an independently developed civic-tech prototype exploring a more natural way to document and communicate civic infrastructure problems through voice, structured information and geographic context.
+
+Whether someone encounters a pothole, overflowing waste, a damaged streetlight or another local infrastructure issue, the reporting process shouldn't begin with navigating complicated forms.
+
+BOL explores a voice-first interaction model in which a person describes a problem, reviews structured information, associates the issue with a location and works with a shareable report.
+
+The project brings together **voice interaction, natural-language processing simulation, interactive mapping, geolocation, civic issue workflows and a community-oriented interface** within a single web application.
+
+> **The central idea:** Make civic issue documentation more natural, contextual and accessible.
+
+## The problem
+
+Civic infrastructure problems are frequently observed long before they are formally documented.
+
+The friction is often in the documentation process itself:
+
+- Traditional forms can require manual categorization and written descriptions.
+- Describing an issue formally may be inconvenient for some users.
+- Reports without geographic context can be difficult to interpret.
+- A reporting interface can create unnecessary friction between identifying a problem and documenting it.
+
+BOL explores an alternative interaction design built around natural speech and location-aware reporting.
+
+## The BOL workflow
+
+**Speak → Structure → Locate → Review → Share**
+
+| Stage | Interaction |
+|---|---|
+| **01 — Describe** | Communicate the civic issue using voice or available interface input. |
+| **02 — Structure** | Organize reporting information into a structured issue workflow. |
+| **03 — Locate** | Associate the issue with a geographic location using the map and location tools. |
+| **04 — Review** | Inspect and refine the report information. |
+| **05 — Share** | Use the resulting report information outside the application where supported. |
+
+---
+
+## Core capabilities
+
+### Voice-first civic reporting
+
+BOL explores speech as a primary reporting interaction rather than treating voice as an incidental feature.
+
+- Browser-based speech input where supported
+- Natural-language issue descriptions
+- Voice-assisted reporting workflow
+- Structured report interaction
+
+Voice input availability depends on browser capabilities and permissions.
+
+### Location-aware issue documentation
+
+Geographic context is an important part of understanding civic infrastructure issues.
+
+BOL integrates a map-oriented reporting workflow with location functionality.
+
+- Interactive maps powered by Leaflet
+- React Leaflet integration
+- Browser geolocation support
+- Location selection and map-based interaction
+- Geocoding and reverse-geocoding workflows through Nominatim where implemented
+
+### Civic issue interface
+
+The application includes a community-oriented issue interface designed around the reporting and tracking of civic problems.
+
+- Issue feed
+- Issue detail interface
+- Structured issue categories
+- Issue interaction components
+- User-oriented reporting interface
+- Profile and notification interfaces
+- Administrative issue-management interface
+
+### Offline rule-based AI simulation
+
+BOL includes a built-in rule-based simulator for its AI-style processing workflows.
+
+Rather than requiring an external AI API key, the prototype uses local rule-based logic for the relevant simulated features.
+
+This allows the prototype to demonstrate AI-style structured interactions without depending on a paid hosted model.
+
+<sub>The simulator is rule-based and is not a connected large language model.</sub>
+
+---
+
+## Architecture and technology
+
+BOL is built using a React-based frontend architecture with modular application components, shared state management, browser-based persistence and mapping integration.
+
+### Technology stack
+
+| Technology | Purpose |
+|---|---|
+| **React 18** | Component-driven application interface |
+| **Vite** | Development server and build tooling |
+| **Tailwind CSS** | Utility-based interface styling |
+| **React Router v6** | Client-side routing |
+| **React Context** | Shared application state |
+| **localStorage** | Browser-based persistence |
+| **Leaflet** | Interactive mapping |
+| **React Leaflet** | Map integration with React |
+| **Nominatim** | Geocoding workflows |
+| **Lucide React** | Interface iconography |
+| **Web Speech API** | Browser-based speech input where supported |
+| **Rule-based simulator** | Offline AI-style processing logic |
+| **Docker** | Container configuration |
+| **GitHub Pages** | Web deployment |
+
+### Architectural approach
+
+- **Component-based UI:** Interface elements are organized into reusable components and page-level views.
+- **Shared application state:** React Context provides shared state across relevant parts of the application.
+- **Browser persistence:** localStorage supports persistence of application data in the browser.
+- **Client-side navigation:** React Router manages application navigation.
+- **Map integration:** Leaflet and React Leaflet provide interactive geographic context.
+- **Local simulation:** Rule-based processing avoids mandatory external AI credentials for the built-in simulator.
+
+---
+
+## Project organization
+
+```text
+BOL/
+├── public/
+├── server/
+├── src/
+│   ├── components/
+│   │   ├── Navbar
+│   │   ├── IssueCard
+│   │   └── ...
+│   ├── context/
+│   │   └── AppContext
+│   ├── lib/
+│   │   └── ...
+│   ├── pages/
+│   │   ├── Landing
+│   │   ├── Login
+│   │   ├── Register
+│   │   ├── Feed
+│   │   ├── ReportIssue
+│   │   ├── IssueDetail
+│   │   ├── AdminDashboard
+│   │   └── ...
+│   └── utils/
+├── Dockerfile
+├── docker-compose.yml
+├── nginx.conf
+├── vite.config.js
+└── package.json
+```
+
+---
+
+## Run locally
+
+### Requirements
+
+- Node.js
+- npm
+
+### Clone the repository
 
 ```bash
-# Install dependencies
+git clone https://github.com/ZenxPrince/BOL.git
+cd BOL
+```
+
+### Install dependencies
+
+```bash
 npm install
+```
 
-# Run dev server
+### Start the development server
+
+```bash
 npm run dev
+```
 
-# Build for production
+The development server typically runs at:
+
+`http://localhost:5173`
+
+### Build for production
+
+```bash
 npm run build
 ```
 
-The app runs at `http://localhost:5173` by default.
+### Preview the production build
 
----
-
-## Demo Accounts
-
-| Role    | Email               | Password  |
-|---------|---------------------|-----------|
-| Citizen | arjun@example.com   | password  |
-| Admin   | admin@civicfix.in   | admin123  |
-
-> Admins cannot self-register. Admin accounts are pre-seeded only.  
-> Citizens register normally via the Register page.
-
----
-
-## Features
-
-### Phase 1 — Core Reporting
-
-- **4-step report wizard**: Category → Details → Location → Review
-- **Photo upload** with AI auto-analysis (problem type, severity, confidence)
-- **Voice input** via Web Speech API — transcript cleaned by AI
-- **AI Issue Analysis** — suggests category, severity, urgency, responsible department, and generates a formal complaint letter
-- **Real GPS location** — `Use My Location` button using `navigator.geolocation`, Nominatim reverse geocoding, draggable Leaflet map marker that re-geocodes on drag
-- **Issue Feed** — sortable by newest / most upvoted / trending, AI-powered natural language search
-- **Status tracking** — Reported → In Review → In Progress → Resolved / Rejected
-- **Upvotes and comments** per issue
-
-### Phase 2 — Admin & AI Insights
-
-- **Admin Dashboard** — full issue management table (search, filter, status updates with notes)
-- **AI City Health Score** — circular progress indicator, narrative, label (Poor/Fair/Good/Excellent)
-- **Priority Actions** — 5-item ranked admin action list
-- **Problem Hotspots** — top 3 problem areas by issue density
-- **Sentiment Pulse** — overall citizen sentiment + frustrated complaint list + suggested response
-- **AI Resolution Suggester** — per-issue: root cause, action plan, department, budget range, draft citizen response
-- **Letter Generator** — formal complaint drafting in Indian government format, Hindi translation, PDF download, WhatsApp share
-- **AI City Predictor** (Landing page) — enter any locality to get civic score, top issues, monsoon risks
-- **Notifications** — in-app alerts on status changes, mark as read
-- **User Profile** — reported issues, resolved count, earned badges
-
-### Phase 3 — Polish & Demo-Ready
-
-- **Duplicate Issue Warning Modal** — on submit, checks if the same category was filed in the last 7 days
-- **AI Duplicate Detector** — title/description similarity check on step 3 of the report wizard
-- **Impact Section on Profile** — citizen rank badge (Newcomer → Active Citizen → Community Hero → City Champion)
-- **Enhanced Status Timeline** — icon per status, timestamp, admin note, pulsing current-status ring
-- **Copy Link + Print Report** buttons on every issue detail page
-- **Redesigned Login/Register** — dark navy card design, Citizen/Admin pill toggle
-- **Clean Feed empty state** — "No issues yet. Be the first to report one!"
-
----
-
-## Project Structure
-
-```
-src/
-├── components/       # Navbar, IssueCard, AIBadge, AIChatbot, Toast, etc.
-├── context/          # AppContext — global state (issues, users, auth)
-├── lib/              # claude.js — AI simulator (rule-based, works offline)
-├── pages/            # Landing, Login, Register, Feed, ReportIssue,
-│                     # IssueDetail, AdminDashboard, Profile, Notifications,
-│                     # LetterGenerator
-└── utils/            # helpers.js — CATEGORIES, STATUS_CONFIG, timeAgo
+```bash
+npm run preview
 ```
 
 ---
 
-## Team
+## Docker
 
-Made by students of Bennett University for the DTI course, 2025.
-
----
-
-## 🐳 Docker — Run with one command
+Docker configuration is included in the repository.
 
 ```bash
 docker compose up --build
 ```
 
-Then open **http://localhost:3000**
-
-> No `.env` file or API keys required. All AI features use a built-in offline simulator.
+The application is served through the configured container setup.
 
 ---
+
+## Design philosophy
+
+BOL is built around several design considerations:
+
+- **Voice before unnecessary friction:** Natural speech can provide an alternative to manually completing every field.
+- **Geographic context matters:** An issue is more useful when its location is understandable.
+- **Structured information:** Natural descriptions can be organized into a more usable reporting format.
+- **Accessible interaction:** Voice and location-aware interfaces can offer alternative interaction paths.
+- **Practical prototyping:** Demonstrate the interaction model without requiring paid AI infrastructure.
+- **Human review:** Reports should remain reviewable rather than treating automated output as unquestionable.
+
+---
+
+## Scope and limitations
+
+BOL is a civic reporting prototype, not a live government complaint portal.
+
+- It does not claim to submit complaints directly to municipal authorities.
+- Its built-in AI-style processing uses rule-based simulation.
+- Speech recognition depends on browser support.
+- GPS functionality depends on device, browser and user permissions.
+- Mapping and geocoding functionality may depend on external services.
+- Browser-based persistence is not equivalent to a centralized production database.
+
+---
+
+## Development
+
+BOL was independently designed and developed by **Prince Vyas** for the **Scaler × Wispr Flow — India Runs on Voice** hackathon.
+
+The project explores the intersection of:
+
+- Voice-first interaction design
+- Civic technology
+- Geographic information and mapping
+- Natural-language interfaces
+- Frontend systems engineering
+- Accessible digital interaction
+
+The application represents an independent engineering exploration of how voice and geographic context can be combined to simplify civic issue documentation.
+
+---
+
+## Frequently asked questions
+
+### What is BOL?
+
+BOL is a voice-first civic reporting prototype that combines natural-language reporting, location-aware interaction and structured civic issue documentation.
+
+### What problem does BOL explore?
+
+BOL explores how to reduce the friction involved in documenting everyday civic infrastructure problems through voice and geographic context.
+
+### Does BOL use a paid AI API?
+
+Its built-in AI-style simulator uses rule-based logic and does not require a paid AI API.
+
+### Does BOL send reports to municipal authorities?
+
+No. BOL is a prototype for documenting and working with civic issue reports, not an official municipal submission platform.
+
+### What technologies does BOL use?
+
+BOL uses React, Vite, Tailwind CSS, React Router, React Context, Leaflet, React Leaflet, Nominatim and browser-based technologies including localStorage and speech input where supported.
+
+### Can BOL run locally?
+
+Yes. The application can be run locally using npm and its included project configuration.
+
+---
+
+## Links
+
+- **Application:** https://zenxprince.github.io/BOL/
+- **Repository:** https://github.com/ZenxPrince/BOL
+
+---
+
+<p align="center">
+  <strong>BOL — Every voice leaves a mark.</strong>
+</p>
+
+<p align="center">
+  Independently built by Prince Vyas.
+</p>
