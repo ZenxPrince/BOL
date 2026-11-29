@@ -239,6 +239,12 @@ Every layer of the product—from the voice-first UX and interactive map workflo
 
 ---
 
+## License
+
+Distributed under the [MIT License](LICENSE).
+
+---
+
 <p align="center">
   <strong>BOL — Every voice leaves a mark.</strong><br />
   <sub>Engineered independently by Prince Vyas.</sub>
