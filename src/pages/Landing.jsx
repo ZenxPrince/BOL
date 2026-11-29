@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Camera, Bell, BarChart3, ArrowRight, ChevronRight, Sparkles, Loader } from 'lucide-react';
 import { askClaude } from '../lib/claude';
@@ -13,16 +13,16 @@ const STATS = [
 ];
 
 const HOW_IT_WORKS = [
-  { step: '01', title: 'Photograph it',  desc: 'Take a photo of the problem. BOL AI reads it and suggests a category and severity.', icon: '📸' },
-  { step: '02', title: 'Describe it',    desc: 'Speak or type a description, confirm the map pin, and review the AI-drafted complaint.', icon: '📍' },
-  { step: '03', title: 'Submit',          desc: 'Your report goes live immediately. The responsible department is identified and notified.', icon: '🔔' },
-  { step: '04', title: 'Track it',        desc: 'Follow status updates from your profile. You are notified when the issue is marked resolved.', icon: '✅' },
+  { step: '01', title: 'Photograph it',  desc: 'Take a photo of the problem. BOL AI reads it and suggests a category and severity.', icon: 'ðŸ“¸' },
+  { step: '02', title: 'Describe it',    desc: 'Speak or type a description, confirm the map pin, and review the AI-drafted complaint.', icon: 'ðŸ“' },
+  { step: '03', title: 'Submit',          desc: 'Your report goes live immediately. The responsible department is identified and notified.', icon: 'ðŸ””' },
+  { step: '04', title: 'Track it',        desc: 'Follow status updates from your profile. You are notified when the issue is marked resolved.', icon: 'âœ…' },
 ];
 
 const FEATURES = [
   { icon: <Camera size={18} />, title: 'Photo with AI analysis',  desc: 'Upload a photo and BOL identifies the problem type and severity automatically.' },
   { icon: <MapPin size={18} />, title: 'GPS + draggable pin',     desc: 'Use your location or drag the map marker. Nominatim reverse-geocodes the address.' },
-  { icon: <Bell   size={18} />, title: 'Status notifications',    desc: 'In-app alerts when your report moves from Reported → In Progress → Resolved.' },
+  { icon: <Bell   size={18} />, title: 'Status notifications',    desc: 'In-app alerts when your report moves from Reported â†’ In Progress â†’ Resolved.' },
   { icon: <BarChart3 size={18}/>, title: 'Public issue feed',     desc: 'All reports are visible to anyone. Upvote issues, leave comments, track activity.' },
 ];
 
@@ -52,7 +52,7 @@ function CityPredictor() {
     try {
       const raw = await askClaude(PREDICTOR_SYSTEM, `Locality: ${locality}, Delhi, India`, 400);
       setResult(JSON.parse(raw));
-    } catch { setError('Prediction failed — check your API configuration.'); }
+    } catch { setError('Prediction failed â€” check your API configuration.'); }
     finally { setLoading(false); }
   };
 
@@ -98,7 +98,7 @@ function CityPredictor() {
               <div key={i} className="w-1.5 h-1.5 rounded-full"
                 style={{ background: 'var(--amber)', animation: `wave 1s ease-in-out ${i * 150}ms infinite` }} />
             ))}
-            <span className="text-xs" style={{ fontFamily: 'DM Sans, sans-serif' }}>Scoring {locality}…</span>
+            <span className="text-xs" style={{ fontFamily: 'DM Sans, sans-serif' }}>Scoring {locality}â€¦</span>
           </div>
         )}
 
@@ -111,13 +111,13 @@ function CityPredictor() {
               <div className="flex items-end justify-between mb-2">
                 <div>
                   <p className="text-xs font-display font-bold uppercase tracking-widest mb-0.5" style={{ color: 'var(--text-3)', fontSize: '0.65rem' }}>
-                    Civic score — {locality}
+                    Civic score â€” {locality}
                   </p>
                   <div className="flex items-baseline gap-2">
                     <span className="font-display font-extrabold text-3xl" style={{ color: scoreColor(result.civicScore) }}>
                       {result.civicScore}
                     </span>
-                    <span className="text-sm font-display font-semibold" style={{ color: 'var(--text-3)' }}>/100 · {result.scoreLabel}</span>
+                    <span className="text-sm font-display font-semibold" style={{ color: 'var(--text-3)' }}>/100 Â· {result.scoreLabel}</span>
                   </div>
                 </div>
                 <span className="text-xs font-display font-bold px-2.5 py-1 rounded-md"
@@ -136,7 +136,7 @@ function CityPredictor() {
                 <ul className="space-y-1">
                   {result.topIssues?.map((issue, i) => (
                     <li key={i} className="text-xs flex items-start gap-1.5" style={{ color: 'var(--text-2)', fontFamily: 'DM Sans, sans-serif' }}>
-                      <span style={{ color: 'var(--amber)', flexShrink: 0 }}>·</span>{issue}
+                      <span style={{ color: 'var(--amber)', flexShrink: 0 }}>Â·</span>{issue}
                     </li>
                   ))}
                 </ul>
@@ -148,7 +148,7 @@ function CityPredictor() {
                 <ul className="space-y-1">
                   {result.monsoonRisks?.map((risk, i) => (
                     <li key={i} className="text-xs flex items-start gap-1.5" style={{ color: 'var(--status-reported)', fontFamily: 'DM Sans, sans-serif' }}>
-                      <span style={{ flexShrink: 0 }}>⚠</span>{risk}
+                      <span style={{ flexShrink: 0 }}>âš </span>{risk}
                     </li>
                   ))}
                 </ul>
@@ -157,7 +157,7 @@ function CityPredictor() {
 
             {result.funFact && (
               <div className="p-3 rounded-xl flex gap-2" style={{ background: 'var(--surface-2)', border: '1px solid var(--border-dim)' }}>
-                <span style={{ flexShrink: 0 }}>💡</span>
+                <span style={{ flexShrink: 0 }}>ðŸ’¡</span>
                 <p className="text-xs leading-relaxed" style={{ color: 'var(--text-2)', fontFamily: 'DM Sans, sans-serif' }}>{result.funFact}</p>
               </div>
             )}
@@ -188,10 +188,10 @@ export default function Landing() {
   return (
     <div className="min-h-screen" style={{ background: 'var(--bg)' }}>
 
-      {/* ── Hero ─────────────────────────────────────────────────── */}
+      {/* â”€â”€ Hero â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="relative" style={{ minHeight: '86vh', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
 
-        {/* Single deliberate gradient — top left corner light source */}
+        {/* Single deliberate gradient â€” top left corner light source */}
         <div style={{
           position: 'absolute', top: 0, left: 0,
           width: '50%', height: '60%',
@@ -207,7 +207,7 @@ export default function Landing() {
               style={{ background: 'var(--surface-2)', border: '1px solid var(--border-mid)' }}>
               <span className="w-1.5 h-1.5 rounded-full blink" style={{ background: 'var(--status-resolved)' }} />
               <span className="text-xs" style={{ color: 'var(--text-2)', fontFamily: 'DM Sans, sans-serif' }}>
-                Prototype · Delhi focus · open to all cities
+                Prototype Â· Delhi focus Â· open to all cities
               </span>
             </div>
 
@@ -252,7 +252,7 @@ export default function Landing() {
 
       <HR />
 
-      {/* ── How it works ─────────────────────────────────────────── */}
+      {/* â”€â”€ How it works â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-16">
@@ -290,7 +290,7 @@ export default function Landing() {
 
       <HR />
 
-      {/* ── Features ─────────────────────────────────────────────── */}
+      {/* â”€â”€ Features â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-16">
@@ -319,7 +319,7 @@ export default function Landing() {
 
       <HR />
 
-      {/* ── City Predictor ────────────────────────────────────────── */}
+      {/* â”€â”€ City Predictor â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14">
@@ -330,8 +330,8 @@ export default function Landing() {
               Area civic score for your locality
             </h2>
             <p className="max-w-xl" style={{ color: 'var(--text-2)', fontFamily: 'DM Sans, sans-serif' }}>
-              Type a Delhi locality name. BOL AI returns a 0–100 civic score, the most common complaint categories there,
-              and known monsoon risks — based on the area's characteristics.
+              Type a Delhi locality name. BOL AI returns a 0â€“100 civic score, the most common complaint categories there,
+              and known monsoon risks â€” based on the area's characteristics.
             </p>
           </div>
           <CityPredictor />
@@ -340,7 +340,7 @@ export default function Landing() {
 
       <HR />
 
-      {/* ── CTA ──────────────────────────────────────────────────── */}
+      {/* â”€â”€ CTA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
@@ -360,7 +360,7 @@ export default function Landing() {
 
       <HR />
 
-      {/* ── Credits ──────────────────────────────────────────────── */}
+      {/* â”€â”€ Credits â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-lg">
@@ -372,7 +372,7 @@ export default function Landing() {
               a direct line to the departments that handle road, water, drainage and waste complaints in Indian cities.
             </p>
             <div className="flex items-center gap-2 flex-wrap">
-              {['Civic Tech', 'Open Source Spirit', 'India 🇮🇳'].map(tag => (
+              {['Civic Tech', 'Open Source Spirit', 'India ðŸ‡®ðŸ‡³'].map(tag => (
                 <span key={tag} className="text-xs px-2.5 py-1 rounded-md"
                   style={{ background: 'var(--surface-2)', border: '1px solid var(--border-mid)', color: 'var(--text-3)', fontFamily: 'DM Sans, sans-serif' }}>
                   {tag}
@@ -383,15 +383,16 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── Footer ───────────────────────────────────────────────── */}
+      {/* â”€â”€ Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <footer className="py-8" style={{ borderTop: '1px solid var(--border-dim)' }}>
         <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <BOLLogo size={26} wordmark />
           <p className="text-xs" style={{ color: 'var(--text-3)', fontFamily: 'DM Sans, sans-serif' }}>
-            © 2025 BOL — Voice × Map. Built by Prince Vyas.
+            Â© 2025 BOL â€” Voice Ã— Map. Built by Prince Vyas.
           </p>
         </div>
       </footer>
     </div>
   );
 }
+
