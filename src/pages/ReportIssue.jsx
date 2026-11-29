@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MapContainer, TileLayer, Marker, useMap } from 'react-leaflet';
 import L from 'leaflet';
@@ -21,10 +21,10 @@ L.Icon.Default.mergeOptions({
 
 const STEPS = ['Category', 'Details', 'Location', 'Review'];
 
-const ISSUE_SYSTEM = `You are BOL AI, a civic issue analysis assistant for Indian cities (India-wide).
+const ISSUE_SYSTEM = `You are BOL AI, a civic issue analysis assistant for Indian cities (Delhi focus).
 Analyse the civic complaint and return ONLY valid JSON, no markdown, no explanation.
 Return exactly this structure:
-{"category":"POTHOLE|STREETLIGHT|GARBAGE|DRAINAGE|WATER_SUPPLY|SEWAGE|ENCROACHMENT|NOISE|STRAY_ANIMALS|TREE_FALLEN|ROAD_DAMAGE|PUBLIC_PROPERTY|OTHER","severity":1-5,"urgency":"Routine|Urgent|Emergency","department":"department name","resolutionTime":"Xâ€“Y working days","formalComplaint":"full formal complaint letter text","evidenceChecklist":["item1","item2","item3"]}`;
+{"category":"POTHOLE|STREETLIGHT|GARBAGE|DRAINAGE|WATER_SUPPLY|SEWAGE|ENCROACHMENT|NOISE|STRAY_ANIMALS|TREE_FALLEN|ROAD_DAMAGE|PUBLIC_PROPERTY|OTHER","severity":1-5,"urgency":"Routine|Urgent|Emergency","department":"department name","resolutionTime":"X–Y working days","formalComplaint":"full formal complaint letter text","evidenceChecklist":["item1","item2","item3"]}`;
 
 const DUP_SYSTEM = `Compare this new civic complaint against existing issues.
 Return JSON: {"isDuplicate":true/false,"matchedIssueId":"id or null","similarity":0-100,"reason":"brief explanation"}
@@ -59,7 +59,7 @@ function DraggableMarker({ position, onDragEnd }) {
   );
 }
 
-// â”€â”€ Voice Button â€” prominent, self-contained â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Voice Button — prominent, self-contained ─────────────────────────────────
 function VoiceButton({ voiceState, onStart, onStop, interimText }) {
   const isListening   = voiceState === VOICE_LISTENING;
   const isProcessing  = voiceState === VOICE_PROCESSING;
@@ -91,14 +91,14 @@ function VoiceButton({ voiceState, onStart, onStop, interimText }) {
       {isListening
         ? <><MicOff size={12} className="mic-pulse" /> Stop</>
         : isProcessing
-          ? <><Loader size={12} className="animate-spin" /> Processingâ€¦</>
+          ? <><Loader size={12} className="animate-spin" /> Processing…</>
           : <><Mic size={12} /> Voice Input</>
       }
     </button>
   );
 }
 
-// â”€â”€ Waveform bars â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Waveform bars ─────────────────────────────────────────────────────────────
 function Waveform() {
   return (
     <div className="flex items-end gap-0.5 h-5">
@@ -115,7 +115,7 @@ export default function ReportIssue() {
   const navigate = useNavigate();
   const fileRef = useRef();
   const recognitionRef = useRef(null);
-  // â† THE BUG FIX: use a ref to track live transcript, not state
+  // ← THE BUG FIX: use a ref to track live transcript, not state
   // State is captured in closures; ref always has the latest value
   const transcriptRef = useRef('');
 
@@ -144,7 +144,7 @@ export default function ReportIssue() {
   const [dupDismissed, setDupDismissed] = useState(false);
   const [dupModal, setDupModal]       = useState(null);
 
-  // Voice â€” proper state machine
+  // Voice — proper state machine
   const [voiceState, setVoiceState]   = useState(VOICE_IDLE);
   const [interimText, setInterimText] = useState('');
   const [voiceTranscript, setVoiceTranscript] = useState(''); // last final transcript for display
@@ -234,9 +234,9 @@ export default function ReportIssue() {
     reader.readAsDataURL(file);
   };
 
-  // â”€â”€ Voice implementation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Voice implementation ───────────────────────────────────────────────────
   // KEY FIX: transcript is tracked in a ref so the onend closure always reads
-  // the latest value â€” not the stale state from when the handler was created.
+  // the latest value — not the stale state from when the handler was created.
   const startRecording = () => {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { setVoiceState(VOICE_UNSUPPORTED); return; }
@@ -276,7 +276,7 @@ export default function ReportIssue() {
       setVoiceState(VOICE_PROCESSING);
       setInterimText('');
 
-      // Read from ref â€” this is always the latest value regardless of when onend fires
+      // Read from ref — this is always the latest value regardless of when onend fires
       const finalText = transcriptRef.current;
 
       if (!finalText.trim()) {
@@ -302,7 +302,7 @@ export default function ReportIssue() {
 
     r.onerror = (e) => {
       setVoiceState(e.error === 'not-allowed' ? VOICE_ERROR : VOICE_IDLE);
-      if (e.error === 'not-allowed') setInterimText('Microphone access denied â€” check browser permissions.');
+      if (e.error === 'not-allowed') setInterimText('Microphone access denied — check browser permissions.');
     };
 
     recognitionRef.current = r;
@@ -378,7 +378,7 @@ export default function ReportIssue() {
   const mapLat = form.location.lat || 28.6139;
   const mapLng = form.location.lng || 77.2090;
 
-  // â”€â”€ Success screen â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Success screen ─────────────────────────────────────────────────────────
   if (submitted) {
     return (
       <div className="min-h-screen flex items-center justify-center py-12 px-4 page-enter">
@@ -427,7 +427,7 @@ export default function ReportIssue() {
           </p>
         </div>
 
-        {/* â”€â”€ VOICE-FIRST ENTRY â€” prominent above the wizard â”€â”€ */}
+        {/* ── VOICE-FIRST ENTRY — prominent above the wizard ── */}
         <div className="card p-5 mb-6"
           style={{ background: 'rgba(200,135,58,0.06)', border: '1px solid rgba(200,135,58,0.2)', borderRadius: '20px' }}>
           <div className="flex items-center gap-3 mb-3">
@@ -441,18 +441,18 @@ export default function ReportIssue() {
             <div className="flex-1 min-w-0">
               <p className="font-display font-bold text-sm" style={{ color: '#f0eeff' }}>
                 {voiceState === VOICE_IDLE       && 'Report by voice'}
-                {voiceState === VOICE_LISTENING  && 'Listeningâ€¦ describe the issue'}
-                {voiceState === VOICE_PROCESSING && 'BOL AI is processing your reportâ€¦'}
-                {voiceState === VOICE_DONE       && 'âœ“ Voice report captured'}
-                {voiceState === VOICE_ERROR      && 'Could not process â€” transcript saved'}
+                {voiceState === VOICE_LISTENING  && 'Listening… describe the issue'}
+                {voiceState === VOICE_PROCESSING && 'BOL AI is processing your report…'}
+                {voiceState === VOICE_DONE       && '✓ Voice report captured'}
+                {voiceState === VOICE_ERROR      && 'Could not process — transcript saved'}
                 {voiceState === VOICE_UNSUPPORTED && 'Voice not supported in this browser'}
               </p>
               <p className="font-body text-xs mt-0.5" style={{ color: 'rgba(240,238,255,0.35)' }}>
-                {voiceState === VOICE_IDLE       && 'Describe the problem out loud â€” BOL extracts title, category and description'}
+                {voiceState === VOICE_IDLE       && 'Describe the problem out loud — BOL extracts title, category and description'}
                 {voiceState === VOICE_LISTENING  && 'e.g. "Large pothole near Connaught Place metro, been there 3 weeks"'}
-                {voiceState === VOICE_PROCESSING && 'Extracting title, description and categoryâ€¦'}
+                {voiceState === VOICE_PROCESSING && 'Extracting title, description and category…'}
                 {voiceState === VOICE_DONE       && 'Review and edit the fields below before submitting'}
-                {voiceState === VOICE_ERROR      && 'Your words were saved in description â€” edit before submitting'}
+                {voiceState === VOICE_ERROR      && 'Your words were saved in description — edit before submitting'}
                 {voiceState === VOICE_UNSUPPORTED && 'Use Chrome or Edge for microphone support'}
               </p>
             </div>
@@ -475,7 +475,7 @@ export default function ReportIssue() {
               <Waveform />
               <p className="text-xs font-body italic flex-1 truncate"
                 style={{ color: interimText ? 'rgba(240,238,255,0.7)' : 'rgba(240,238,255,0.3)' }}>
-                {interimText || 'Waiting for speechâ€¦'}
+                {interimText || 'Waiting for speech…'}
               </p>
             </div>
           )}
@@ -488,7 +488,7 @@ export default function ReportIssue() {
                   style={{ background: 'var(--amber-light)', animationDelay: `${d}ms` }} />
               ))}
               <span className="text-xs font-body" style={{ color: 'var(--amber-light)' }}>
-                "{voiceTranscript.slice(0, 60)}{voiceTranscript.length > 60 ? 'â€¦' : ''}"
+                "{voiceTranscript.slice(0, 60)}{voiceTranscript.length > 60 ? '…' : ''}"
               </span>
             </div>
           )}
@@ -498,7 +498,7 @@ export default function ReportIssue() {
               style={{ background: 'rgba(76,175,125,0.07)', border: '1px solid rgba(76,175,125,0.2)' }}>
               <p className="text-xs font-body italic" style={{ color: 'rgba(74,222,128,0.8)' }}>
                 <Volume2 size={11} className="inline mr-1" />
-                "{voiceTranscript.slice(0, 80)}{voiceTranscript.length > 80 ? 'â€¦' : ''}"
+                "{voiceTranscript.slice(0, 80)}{voiceTranscript.length > 80 ? '…' : ''}"
               </p>
             </div>
           )}
@@ -534,7 +534,7 @@ export default function ReportIssue() {
         {/* Step card */}
         <div className="card p-6 md:p-8 mb-6 animate-fade-in">
 
-          {/* â”€â”€ Step 0: Category â”€â”€ */}
+          {/* ── Step 0: Category ── */}
           {step === 0 && (
             <div>
               <h2 className="font-display font-bold text-xl mb-1" style={{ color: '#f0eeff' }}>What type of issue?</h2>
@@ -568,14 +568,14 @@ export default function ReportIssue() {
             </div>
           )}
 
-          {/* â”€â”€ Step 1: Details â”€â”€ */}
+          {/* ── Step 1: Details ── */}
           {step === 1 && (
             <div className="space-y-5">
               <div>
                 <h2 className="font-display font-bold text-xl mb-1" style={{ color: '#f0eeff' }}>Describe the issue</h2>
                 <p className="text-sm mb-6" style={{ color: 'rgba(240,238,255,0.4)' }}>
                   {voiceState === VOICE_DONE
-                    ? 'AI has pre-filled these fields from your voice report â€” review and edit as needed'
+                    ? 'AI has pre-filled these fields from your voice report — review and edit as needed'
                     : 'The more specific the description, the faster the department can locate and act on it'}
                 </p>
               </div>
@@ -601,7 +601,7 @@ export default function ReportIssue() {
                     <Waveform />
                     <span className="text-xs font-body italic flex-1 truncate"
                       style={{ color: interimText ? 'rgba(240,238,255,0.65)' : 'rgba(240,238,255,0.3)' }}>
-                      {interimText || 'Listeningâ€¦'}
+                      {interimText || 'Listening…'}
                     </span>
                   </div>
                 )}
@@ -610,7 +610,7 @@ export default function ReportIssue() {
                   <div className="mb-2 flex items-center gap-2 px-4 py-3 rounded-xl"
                     style={{ background: 'var(--amber-dim)', border: '1px solid rgba(200,135,58,0.2)' }}>
                     <Loader size={13} style={{ color: 'var(--amber-light)' }} className="animate-spin" />
-                    <span className="text-xs font-body" style={{ color: 'var(--amber-light)' }}>Structuring your reportâ€¦</span>
+                    <span className="text-xs font-body" style={{ color: 'var(--amber-light)' }}>Structuring your report…</span>
                   </div>
                 )}
 
@@ -620,7 +620,7 @@ export default function ReportIssue() {
                     <div className="flex items-center gap-2">
                       <CheckCircle size={12} style={{ color: 'var(--status-resolved)' }} />
                       <span className="text-xs font-display font-semibold" style={{ color: 'var(--status-resolved)' }}>
-                        Voice report processed â€” fields pre-filled
+                        Voice report processed — fields pre-filled
                       </span>
                     </div>
                     <button onClick={resetVoice} className="text-xs font-body"
@@ -633,7 +633,7 @@ export default function ReportIssue() {
                     style={{ background: 'rgba(212,160,23,0.08)', border: '1px solid rgba(212,160,23,0.2)' }}>
                     <AlertCircle size={12} style={{ color: 'var(--status-reported)' }} />
                     <span className="text-xs font-body" style={{ color: 'rgba(251,191,36,0.8)' }}>
-                      Processing failed â€” transcript saved below. Edit and continue.
+                      Processing failed — transcript saved below. Edit and continue.
                     </span>
                   </div>
                 )}
@@ -654,7 +654,7 @@ export default function ReportIssue() {
                       : { background: 'var(--amber-dim)', border: '1px solid rgba(200,135,58,0.3)', color: 'var(--amber-light)' }
                     }>
                     {aiLoading
-                      ? <>{[0,150,300].map(d => <div key={d} className="w-2 h-2 rounded-full animate-bounce" style={{ background: 'var(--amber-light)', animationDelay: `${d}ms` }} />)} BOL AI is thinkingâ€¦</>
+                      ? <>{[0,150,300].map(d => <div key={d} className="w-2 h-2 rounded-full animate-bounce" style={{ background: 'var(--amber-light)', animationDelay: `${d}ms` }} />)} BOL AI is thinking…</>
                       : <><Sparkles size={15} /> Analyse with AI</>}
                   </button>
 
@@ -727,7 +727,7 @@ export default function ReportIssue() {
                               {aiResult.evidenceChecklist.map((item, i) => (
                                 <li key={i} className="text-xs font-body flex items-start gap-2"
                                   style={{ color: 'rgba(240,238,255,0.55)' }}>
-                                  <span style={{ color: 'var(--amber-light)', marginTop: '0.1rem' }}>Â·</span>{item}
+                                  <span style={{ color: 'var(--amber-light)', marginTop: '0.1rem' }}>·</span>{item}
                                 </li>
                               ))}
                             </ul>
@@ -751,8 +751,8 @@ export default function ReportIssue() {
                         )}
                       </div>
                       <div className="px-5 pb-3 flex items-center gap-1.5" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-                        <span style={{ color: 'var(--amber-light)', fontSize: '0.75rem' }}>âš¡</span>
-                        <span className="text-xs font-body" style={{ color: 'rgba(240,238,255,0.2)' }}>Powered by BOL AI Â· AI-generated suggestions</span>
+                        <span style={{ color: 'var(--amber-light)', fontSize: '0.75rem' }}>⚡</span>
+                        <span className="text-xs font-body" style={{ color: 'rgba(240,238,255,0.2)' }}>Powered by BOL AI · AI-generated suggestions</span>
                       </div>
                     </div>
                   )}
@@ -782,14 +782,14 @@ export default function ReportIssue() {
                       {photoAnalysing && (
                         <div className="mt-3 flex items-center justify-center gap-2" style={{ color: 'var(--amber-light)' }}>
                           <Loader size={14} className="animate-spin" />
-                          <span className="text-xs font-display font-semibold">Analysing photoâ€¦</span>
+                          <span className="text-xs font-display font-semibold">Analysing photo…</span>
                         </div>
                       )}
                       {photoAI && !photoAI.error && !photoAnalysing && (
                         <div className="mt-3 text-left rounded-xl p-3 space-y-1.5"
                           style={{ background: 'rgba(14,14,26,0.9)', border: '1px solid rgba(76,175,125,0.2)' }}>
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-display font-bold" style={{ color: 'var(--status-resolved)' }}>âœ“ {photoAI.problem} detected</span>
+                            <span className="text-xs font-display font-bold" style={{ color: 'var(--status-resolved)' }}>✓ {photoAI.problem} detected</span>
                             <span className="text-xs font-body" style={{ color: 'rgba(240,238,255,0.3)' }}>{photoAI.confidence}% confidence</span>
                           </div>
                           <p className="text-xs font-body leading-relaxed" style={{ color: 'rgba(240,238,255,0.55)' }}>{photoAI.description}</p>
@@ -800,7 +800,7 @@ export default function ReportIssue() {
                     <>
                       <Camera size={28} className="mx-auto mb-2" style={{ color: 'rgba(240,238,255,0.2)' }} />
                       <p className="text-sm font-display font-semibold" style={{ color: 'rgba(240,238,255,0.4)' }}>Click to upload photo</p>
-                      <p className="text-xs mt-1" style={{ color: 'rgba(240,238,255,0.25)' }}>AI will auto-analyse Â· JPG, PNG up to 10MB</p>
+                      <p className="text-xs mt-1" style={{ color: 'rgba(240,238,255,0.25)' }}>AI will auto-analyse · JPG, PNG up to 10MB</p>
                     </>
                   )}
                   <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handlePhoto} />
@@ -809,7 +809,7 @@ export default function ReportIssue() {
             </div>
           )}
 
-          {/* â”€â”€ Step 2: Location â”€â”€ */}
+          {/* ── Step 2: Location ── */}
           {step === 2 && (
             <div className="space-y-5">
               <div>
@@ -824,7 +824,7 @@ export default function ReportIssue() {
                   : { background: 'var(--amber-dim)', border: '1px solid rgba(200,135,58,0.3)', color: 'var(--amber-light)' }
                 }>
                 {gpsLoading
-                  ? <><Loader size={15} className="animate-spin" /> Getting your locationâ€¦</>
+                  ? <><Loader size={15} className="animate-spin" /> Getting your location…</>
                   : <><Navigation size={15} /> Use My Location</>}
               </button>
 
@@ -872,13 +872,13 @@ export default function ReportIssue() {
               {hasCoords && (
                 <p className="text-xs font-body flex items-center gap-1" style={{ color: 'rgba(240,238,255,0.3)' }}>
                   <MapPin size={11} style={{ color: 'var(--amber-light)' }} />
-                  Drag the marker to fine-tune â€” address updates automatically.
+                  Drag the marker to fine-tune — address updates automatically.
                 </p>
               )}
             </div>
           )}
 
-          {/* â”€â”€ Step 3: Review â”€â”€ */}
+          {/* ── Step 3: Review ── */}
           {step === 3 && (
             <div>
               <h2 className="font-display font-bold text-xl mb-1" style={{ color: '#f0eeff' }}>Review your report</h2>
@@ -888,7 +888,7 @@ export default function ReportIssue() {
                 <div className="mb-4 flex items-center gap-2 rounded-xl px-4 py-3"
                   style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
                   <Loader size={13} style={{ color: 'rgba(240,238,255,0.3)' }} className="animate-spin" />
-                  <span className="text-xs font-body" style={{ color: 'rgba(240,238,255,0.4)' }}>Checking for duplicate reportsâ€¦</span>
+                  <span className="text-xs font-body" style={{ color: 'rgba(240,238,255,0.4)' }}>Checking for duplicate reports…</span>
                 </div>
               )}
 
@@ -900,10 +900,10 @@ export default function ReportIssue() {
                       <p className="text-sm font-display font-bold" style={{ color: 'var(--status-reported)' }}>Similar issue already reported</p>
                       {matchedIssue && (
                         <p className="text-xs font-body mt-1" style={{ color: 'rgba(212,160,23,0.8)' }}>
-                          "{matchedIssue.title}" â€” {Math.round((Date.now() - new Date(matchedIssue.createdAt)) / 86400000)}d ago, status: <strong>{matchedIssue.status}</strong>
+                          "{matchedIssue.title}" — {Math.round((Date.now() - new Date(matchedIssue.createdAt)) / 86400000)}d ago, status: <strong>{matchedIssue.status}</strong>
                         </p>
                       )}
-                      <p className="text-xs font-body mt-0.5" style={{ color: 'rgba(251,191,36,0.6)' }}>{dupResult.reason} Â· {dupResult.similarity}% match</p>
+                      <p className="text-xs font-body mt-0.5" style={{ color: 'rgba(251,191,36,0.6)' }}>{dupResult.reason} · {dupResult.similarity}% match</p>
                     </div>
                   </div>
                   <div className="flex gap-2">
@@ -983,7 +983,7 @@ export default function ReportIssue() {
         {/* Navigation buttons */}
         <div className="flex gap-3">
           {step > 0 && (
-            <button onClick={() => setStep(s => s - 1)} className="btn-secondary flex-1 text-sm">â† Back</button>
+            <button onClick={() => setStep(s => s - 1)} className="btn-secondary flex-1 text-sm">← Back</button>
           )}
           {step < 3 ? (
             <button onClick={() => setStep(s => s + 1)} disabled={!canProceed()}
@@ -999,8 +999,8 @@ export default function ReportIssue() {
               className="flex-1 text-sm font-display font-bold px-6 py-3 rounded-xl transition-all flex items-center justify-center gap-2"
               style={{ background: 'var(--status-resolved)', color: '#fff', boxShadow: '0 4px 16px rgba(76,175,125,0.3)', opacity: (submitting || (dupResult?.isDuplicate && !dupDismissed)) ? 0.5 : 1, cursor: (submitting || (dupResult?.isDuplicate && !dupDismissed)) ? 'not-allowed' : 'pointer' }}>
               {submitting
-                ? <><span className="w-4 h-4 border-2 rounded-full animate-spin" style={{ borderColor: 'rgba(255,255,255,0.3)', borderTopColor: '#fff' }} /> Submittingâ€¦</>
-                : 'ðŸš¨ Submit Report'
+                ? <><span className="w-4 h-4 border-2 rounded-full animate-spin" style={{ borderColor: 'rgba(255,255,255,0.3)', borderTopColor: '#fff' }} /> Submitting…</>
+                : '🚨 Submit Report'
               }
             </button>
           )}
@@ -1034,7 +1034,7 @@ export default function ReportIssue() {
               <button onClick={doSubmit} disabled={submitting}
                 className="w-full py-3 rounded-xl font-display font-semibold text-sm transition-colors"
                 style={{ background: 'rgba(255,255,255,0.05)', color: 'rgba(240,238,255,0.5)', border: '1px solid rgba(255,255,255,0.1)' }}>
-                {submitting ? 'Submittingâ€¦' : 'Submit Anyway'}
+                {submitting ? 'Submitting…' : 'Submit Anyway'}
               </button>
             </div>
           </div>
@@ -1043,4 +1043,3 @@ export default function ReportIssue() {
     </div>
   );
 }
-
