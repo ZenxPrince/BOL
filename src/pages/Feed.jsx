@@ -1,4 +1,5 @@
-﻿import { useState, useMemo, useRef } from 'react';
+﻿import { Link } from 'react-router-dom';
+import { useState, useMemo, useRef } from 'react';
 import { Search, SlidersHorizontal, TrendingUp, Clock, ArrowUp, Sparkles, Loader, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import IssueCard from '../components/IssueCard';
