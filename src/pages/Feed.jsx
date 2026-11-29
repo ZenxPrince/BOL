@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef } from 'react';
+﻿import { useState, useMemo, useRef } from 'react';
 import { Search, SlidersHorizontal, TrendingUp, Clock, ArrowUp, Sparkles, Loader, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import IssueCard from '../components/IssueCard';
@@ -14,7 +14,7 @@ const SORT_OPTIONS = [
 const AI_SEARCH_SYSTEM = `You are a search assistant for a civic issues platform. Parse the natural language query into filter parameters.
 Return ONLY valid JSON:
 {"category":"pothole|garbage|streetlight|water|drainage|road|park|other|null","status":"reported|in-progress|resolved|null","location":"area name or null","minVotes":number or 0,"dateRange":"today|week|month|null","interpretation":"brief human-readable summary of what you understood"}
-Use null for fields not mentioned. Be generous — if "pothole" is mentioned, set category to "pothole". If "open" or "unresolved", set status to "reported".`;
+Use null for fields not mentioned. Be generous â€” if "pothole" is mentioned, set category to "pothole". If "open" or "unresolved", set status to "reported".`;
 
 export default function Feed() {
   const { issues } = useApp();
@@ -134,7 +134,7 @@ export default function Feed() {
                 onChange={e => { setSearch(e.target.value); if (!e.target.value) clearAiFilters(); }}
                 onKeyDown={e => e.key === 'Enter' && handleAiSearch()}
                 className="input-field pl-10 pr-10 h-11"
-                placeholder="AI Search: 'urgent drainage in Dwarka' or 'potholes with 5+ votes'…"
+                placeholder="AI Search: 'urgent drainage in Dwarka' or 'potholes with 5+ votes'â€¦"
               />
               {search && (
                 <button onClick={clearAiFilters} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
@@ -227,19 +227,19 @@ export default function Feed() {
         {filtered.length === 0 ? (
           isFiltered ? (
             <div className="card py-24 text-center">
-              <div className="text-5xl mb-4">🔍</div>
+              <div className="text-5xl mb-4">ðŸ”</div>
               <h3 className="font-display font-bold text-xl text-bol-primary mb-2">No issues found</h3>
               <p className="text-gray-500 font-body text-sm">Try adjusting your filters or search terms</p>
               <button onClick={clearAiFilters} className="mt-4 btn-primary text-sm">Clear Filters</button>
             </div>
           ) : (
             <div className="card py-24 text-center">
-              <div className="text-7xl mb-5">🏙️</div>
+              <div className="text-7xl mb-5">ðŸ™ï¸</div>
               <h3 className="font-display font-extrabold text-2xl text-bol-primary mb-2">No issues yet</h3>
               <p className="text-gray-500 font-body mb-6">Be the first to report a civic issue in your area!</p>
-              <a href="/report" className="btn-primary text-sm inline-flex items-center gap-2">
+              <Link to="/report" className="btn-primary text-sm inline-flex items-center gap-2">
                 <span>+</span> Report an Issue
-              </a>
+              </Link>
             </div>
           )
         ) : (
@@ -251,3 +251,4 @@ export default function Feed() {
     </div>
   );
 }
+
