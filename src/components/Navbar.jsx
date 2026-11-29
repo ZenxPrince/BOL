@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Bell, Menu, X, Plus, LayoutDashboard, MapPin, User, LogOut, ChevronDown, FileText } from 'lucide-react';
+import { Bell, Menu, X, LayoutDashboard, MapPin, User, LogOut, ChevronDown, FileText, Mic } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import BOLLogo from './BOLLogo';
 
@@ -12,55 +12,52 @@ export default function Navbar() {
   const [profileOpen, setProfileOpen] = useState(false);
 
   const unread = notifications.filter(n => !n.read).length;
+  const isActive = (path) => location.pathname === path;
 
   const navLinks = [
-    { to: '/feed',             label: 'Public Feed',  icon: <MapPin size={15} /> },
-    { to: '/generate-letter',  label: 'Write Letter', icon: <FileText size={15} /> },
-    ...(user?.role === 'admin' ? [{ to: '/admin', label: 'Dashboard', icon: <LayoutDashboard size={15} /> }] : []),
+    { to: '/feed',            label: 'Feed',         icon: <MapPin size={13} /> },
+    { to: '/generate-letter', label: 'Write Letter',  icon: <FileText size={13} /> },
+    ...(user?.role === 'admin' ? [{ to: '/admin', label: 'Dashboard', icon: <LayoutDashboard size={13} /> }] : []),
   ];
 
   const handleLogout = () => { setProfileOpen(false); logout(); navigate('/'); };
-  const isActive = (path) => location.pathname === path;
 
   return (
     <nav style={{
       position: 'sticky', top: 0, zIndex: 50,
-      background: 'rgba(7,7,15,0.75)',
-      backdropFilter: 'blur(24px) saturate(1.6)',
-      WebkitBackdropFilter: 'blur(24px) saturate(1.6)',
-      borderBottom: '1px solid rgba(255,255,255,0.08)',
-      boxShadow: '0 1px 0 rgba(124,110,255,0.08)',
+      background: 'rgba(10,10,10,0.9)',
+      backdropFilter: 'blur(16px)',
+      WebkitBackdropFilter: 'blur(16px)',
+      borderBottom: '1px solid var(--border-dim)',
     }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-14">
 
           {/* Logo */}
-          <Link to={user ? '/feed' : '/'} className="flex items-center gap-0.5 group">
-            <BOLLogo size={34} wordmark />
+          <Link to={user ? '/feed' : '/'} className="flex items-center gap-3">
+            <BOLLogo size={30} wordmark />
             <span style={{
-              fontFamily: 'Syne, sans-serif',
-              fontWeight: 500,
+              fontFamily: 'DM Sans, sans-serif',
+              fontWeight: 400,
               fontSize: '0.65rem',
-              color: 'rgba(255,255,255,0.3)',
-              letterSpacing: '0.08em',
-              marginLeft: '0.4rem',
-              marginTop: '0.1rem',
+              color: 'var(--text-3)',
+              letterSpacing: '0.12em',
               textTransform: 'uppercase',
             }}>Voice × Map</span>
           </Link>
 
-          {/* Desktop Nav */}
+          {/* Desktop nav */}
           {user && (
             <div className="hidden md:flex items-center gap-1">
               {navLinks.map(link => (
                 <Link key={link.to} to={link.to}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-display font-semibold transition-all duration-200"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display font-semibold transition-all duration-150"
                   style={isActive(link.to)
-                    ? { background: 'rgba(124,110,255,0.15)', color: '#a78bfa', border: '1px solid rgba(124,110,255,0.25)' }
-                    : { color: 'rgba(240,238,255,0.5)', border: '1px solid transparent' }
+                    ? { background: 'var(--surface-2)', color: 'var(--text-1)', border: '1px solid var(--border-mid)' }
+                    : { color: 'var(--text-3)', border: '1px solid transparent' }
                   }
-                  onMouseEnter={e => { if(!isActive(link.to)) e.currentTarget.style.color='rgba(240,238,255,0.9)'; }}
-                  onMouseLeave={e => { if(!isActive(link.to)) e.currentTarget.style.color='rgba(240,238,255,0.5)'; }}
+                  onMouseEnter={e => { if (!isActive(link.to)) e.currentTarget.style.color = 'var(--text-2)'; }}
+                  onMouseLeave={e => { if (!isActive(link.to)) e.currentTarget.style.color = 'var(--text-3)'; }}
                 >
                   {link.icon}{link.label}
                 </Link>
@@ -68,104 +65,107 @@ export default function Navbar() {
             </div>
           )}
 
-          {/* Right side */}
-          <div className="flex items-center gap-3">
+          {/* Right */}
+          <div className="flex items-center gap-2">
             {user ? (
               <>
+                {/* Report CTA */}
                 <Link to="/report"
-                  className="hidden sm:flex items-center gap-2 text-sm font-display font-bold px-4 py-2 rounded-xl transition-all"
-                  style={{
-                    background: 'linear-gradient(135deg,#7C6EFF,#9d6fdf)',
-                    color: '#fff',
-                    boxShadow: '0 0 0 1px rgba(124,110,255,0.4), 0 4px 16px rgba(124,110,255,0.3)',
-                  }}
+                  className="hidden sm:flex items-center gap-1.5 text-xs font-display font-bold px-3 py-2 rounded-lg transition-all"
+                  style={{ background: 'var(--amber)', color: '#0a0a0a' }}
+                  onMouseEnter={e => e.currentTarget.style.background = 'var(--amber-light)'}
+                  onMouseLeave={e => e.currentTarget.style.background = 'var(--amber)'}
                 >
-                  <Plus size={15} /><span>Report Issue</span>
+                  <Mic size={12} /> Report
                 </Link>
 
+                {/* Notifications */}
                 <Link to="/notifications"
-                  className="relative p-2 rounded-xl transition-colors"
-                  style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
+                  className="relative p-2 rounded-lg transition-colors"
+                  style={{ color: 'var(--text-3)', border: '1px solid var(--border-dim)' }}
+                  onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-mid)'}
+                  onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-dim)'}
                 >
-                  <Bell size={18} style={{ color: 'rgba(240,238,255,0.6)' }} />
+                  <Bell size={15} />
                   {unread > 0 && (
-                    <span className="absolute top-1 right-1 w-4 h-4 text-white text-xs font-bold rounded-full flex items-center justify-center animate-pulse-soft"
-                      style={{ background: 'linear-gradient(135deg,#7C6EFF,#c084fc)', fontSize: '0.6rem' }}>
+                    <span className="absolute top-1 right-1 w-3.5 h-3.5 text-white rounded-full flex items-center justify-center blink"
+                      style={{ background: 'var(--amber)', fontSize: '0.55rem', fontWeight: 700, color: '#0a0a0a' }}>
                       {unread > 9 ? '9+' : unread}
                     </span>
                   )}
                 </Link>
 
+                {/* Profile */}
                 <div className="relative">
                   <button onClick={() => setProfileOpen(!profileOpen)}
-                    className="flex items-center gap-2 p-1.5 rounded-xl transition-colors"
-                    style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
+                    className="flex items-center gap-2 px-2 py-1.5 rounded-lg transition-colors"
+                    style={{ border: '1px solid var(--border-dim)' }}
+                    onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-mid)'}
+                    onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-dim)'}
                   >
-                    <div className="w-7 h-7 rounded-full flex items-center justify-center text-sm font-display font-bold text-white"
-                      style={{ background: 'linear-gradient(135deg,#7C6EFF,#c084fc)' }}>
+                    <div className="w-6 h-6 rounded-md flex items-center justify-center text-xs font-display font-bold"
+                      style={{ background: 'var(--amber)', color: '#0a0a0a' }}>
                       {user.avatar}
                     </div>
-                    <ChevronDown size={13} style={{ color: 'rgba(240,238,255,0.4)', transform: profileOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
+                    <ChevronDown size={11} style={{ color: 'var(--text-3)', transform: profileOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s' }} />
                   </button>
 
                   {profileOpen && (
-                    <div className="absolute right-0 mt-2 w-56 py-2 z-50 animate-fade-in"
+                    <div className="absolute right-0 mt-1.5 w-52 py-1.5 z-50 animate-fade-in"
                       style={{
-                        background: 'rgba(14,14,26,0.95)',
-                        backdropFilter: 'blur(24px)',
-                        border: '1px solid rgba(255,255,255,0.12)',
-                        borderRadius: '16px',
-                        boxShadow: '0 16px 48px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1)',
+                        background: 'var(--surface-1)',
+                        border: '1px solid var(--border-mid)',
+                        borderRadius: 'var(--r-lg)',
+                        boxShadow: '0 16px 48px rgba(0,0,0,0.6)',
                       }}>
-                      <div className="px-4 py-3" style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
-                        <p className="font-display font-semibold text-sm" style={{ color: '#f0eeff' }}>{user.name}</p>
-                        <p className="text-xs" style={{ color: 'rgba(240,238,255,0.4)' }}>{user.email}</p>
-                        {user.role === 'admin' && (
-                          <span className="inline-flex items-center mt-1 px-2 py-0.5 text-xs font-semibold rounded-full"
-                            style={{ background: 'rgba(124,110,255,0.15)', color: '#a78bfa', border: '1px solid rgba(124,110,255,0.3)' }}>Admin</span>
-                        )}
+                      <div className="px-4 py-3" style={{ borderBottom: '1px solid var(--border-dim)' }}>
+                        <p className="font-display font-semibold text-sm" style={{ color: 'var(--text-1)' }}>{user.name}</p>
+                        <p className="text-xs" style={{ color: 'var(--text-3)' }}>{user.email}</p>
                       </div>
                       {[
-                        { to: '/profile', icon: <User size={14} />, label: 'My Profile' },
-                        ...(user.role === 'admin' ? [{ to: '/admin', icon: <LayoutDashboard size={14} />, label: 'Admin Dashboard' }] : []),
+                        { to: '/profile', icon: <User size={13} />, label: 'Profile' },
+                        ...(user.role === 'admin' ? [{ to: '/admin', icon: <LayoutDashboard size={13} />, label: 'Dashboard' }] : []),
                       ].map(item => (
                         <Link key={item.to} to={item.to} onClick={() => setProfileOpen(false)}
-                          className="flex items-center gap-3 px-4 py-2.5 text-sm transition-colors"
-                          style={{ color: 'rgba(240,238,255,0.65)' }}
-                          onMouseEnter={e => e.currentTarget.style.background='rgba(255,255,255,0.05)'}
-                          onMouseLeave={e => e.currentTarget.style.background='transparent'}
+                          className="flex items-center gap-2.5 px-4 py-2 text-sm transition-colors"
+                          style={{ color: 'var(--text-2)' }}
+                          onMouseEnter={e => e.currentTarget.style.background = 'var(--surface-2)'}
+                          onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
                         >{item.icon}<span>{item.label}</span></Link>
                       ))}
                       <button onClick={handleLogout}
-                        className="flex items-center gap-3 w-full px-4 py-2.5 text-sm transition-colors"
-                        style={{ color: 'rgba(248,113,113,0.8)' }}
-                        onMouseEnter={e => e.currentTarget.style.background='rgba(248,113,113,0.07)'}
-                        onMouseLeave={e => e.currentTarget.style.background='transparent'}
-                      ><LogOut size={14} /><span>Log out</span></button>
+                        className="flex items-center gap-2.5 w-full px-4 py-2 text-sm transition-colors"
+                        style={{ color: 'var(--status-rejected)' }}
+                        onMouseEnter={e => e.currentTarget.style.background = 'var(--surface-2)'}
+                        onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                      ><LogOut size={13} /><span>Log out</span></button>
                     </div>
                   )}
                 </div>
 
-                <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden p-2 rounded-xl"
-                  style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', color: 'rgba(240,238,255,0.6)' }}>
-                  {menuOpen ? <X size={18} /> : <Menu size={18} />}
+                {/* Mobile hamburger */}
+                <button onClick={() => setMenuOpen(!menuOpen)}
+                  className="md:hidden p-2 rounded-lg"
+                  style={{ color: 'var(--text-3)', border: '1px solid var(--border-dim)' }}>
+                  {menuOpen ? <X size={16} /> : <Menu size={16} />}
                 </button>
               </>
             ) : (
               <div className="flex items-center gap-2">
-                <Link to="/generate-letter"
-                  className="hidden sm:flex items-center gap-1.5 text-sm font-display font-semibold px-3 py-2 rounded-xl transition-colors"
-                  style={{ color: 'rgba(240,238,255,0.5)' }}>
-                  <FileText size={14} /> Write Letter
-                </Link>
                 <Link to="/login"
-                  className="text-sm font-display font-semibold px-4 py-2 rounded-xl transition-all"
-                  style={{ color: 'rgba(240,238,255,0.6)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                  className="text-xs font-display font-semibold px-3 py-2 rounded-lg transition-colors"
+                  style={{ color: 'var(--text-2)', border: '1px solid var(--border-dim)' }}
+                  onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-mid)'}
+                  onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-dim)'}
+                >
                   Sign in
                 </Link>
                 <Link to="/register"
-                  className="text-sm font-display font-bold px-4 py-2 rounded-xl transition-all"
-                  style={{ background: 'linear-gradient(135deg,#7C6EFF,#9d6fdf)', color: '#fff', boxShadow: '0 4px 16px rgba(124,110,255,0.35)' }}>
+                  className="text-xs font-display font-bold px-3 py-2 rounded-lg transition-all"
+                  style={{ background: 'var(--amber)', color: '#0a0a0a' }}
+                  onMouseEnter={e => e.currentTarget.style.background = 'var(--amber-light)'}
+                  onMouseLeave={e => e.currentTarget.style.background = 'var(--amber)'}
+                >
                   Get started
                 </Link>
               </div>
@@ -175,18 +175,18 @@ export default function Navbar() {
 
         {/* Mobile menu */}
         {user && menuOpen && (
-          <div className="md:hidden pb-4 pt-2 animate-fade-in" style={{ borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+          <div className="md:hidden pb-3 pt-2 animate-fade-in" style={{ borderTop: '1px solid var(--border-dim)' }}>
             {navLinks.map(link => (
               <Link key={link.to} to={link.to} onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-2 px-4 py-3 text-sm font-display font-semibold rounded-xl transition-colors"
-                style={{ color: 'rgba(240,238,255,0.65)' }}>
+                className="flex items-center gap-2 px-3 py-2.5 text-sm font-display font-semibold rounded-lg"
+                style={{ color: 'var(--text-2)' }}>
                 {link.icon}{link.label}
               </Link>
             ))}
             <Link to="/report" onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-2 px-4 py-3 text-sm font-display font-semibold rounded-xl transition-colors"
-              style={{ color: '#a78bfa' }}>
-              <Plus size={15} />Report an Issue
+              className="flex items-center gap-2 px-3 py-2.5 text-sm font-display font-bold rounded-lg mt-1"
+              style={{ color: 'var(--amber)' }}>
+              <Mic size={13} /> Report an issue
             </Link>
           </div>
         )}

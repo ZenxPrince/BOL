@@ -3,7 +3,7 @@ export const CATEGORIES = [
   { id: 'garbage',    label: 'Garbage',      icon: '🗑️', color: '#34d399', bg: '#34d399' },
   { id: 'streetlight',label: 'Streetlight',  icon: '💡', color: '#818cf8', bg: '#818cf8' },
   { id: 'water',      label: 'Water Supply', icon: '💧', color: '#38bdf8', bg: '#38bdf8' },
-  { id: 'drainage',   label: 'Drainage',     icon: '🌊', color: '#c084fc', bg: '#c084fc' },
+  { id: 'drainage',   label: 'Drainage',     icon: '🌊', color: 'var(--amber)', bg: 'var(--amber)' },
   { id: 'road',       label: 'Road Damage',  icon: '🛣️', color: '#f87171', bg: '#f87171' },
   { id: 'park',       label: 'Park/Garden',  icon: '🌳', color: '#4ade80', bg: '#4ade80' },
   { id: 'other',      label: 'Other',        icon: '⚠️', color: '#94a3b8', bg: '#94a3b8' },

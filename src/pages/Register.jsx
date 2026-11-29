@@ -40,7 +40,7 @@ export default function Register() {
   };
 
   return (
-    <div style={{ background: '#07070f' }} className="min-h-screen flex items-center justify-center px-4 py-12">
+    <div style={{ background: 'var(--bg)' }} className="min-h-screen flex items-center justify-center px-4 py-12">
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -left-40 w-96 h-96 bg-flame-500/10 rounded-full blur-3xl" />
@@ -55,14 +55,14 @@ export default function Register() {
           <Link to="/" className="inline-flex items-center justify-center">
             <BOLLogo size={40} wordmark />
           </Link>
-          <p className="text-white/40 font-body text-sm mt-3">Create your citizen account</p>
+          <p className="text-white/40 font-body text-sm mt-3">Create an account to file and track civic reports</p>
         </div>
 
         {/* Role badge */}
         <div className="flex justify-center mb-6">
           <div className="flex items-center gap-2 px-4 py-2 bg-bol-pill rounded-xl">
-            <User size={14} className="text-flame-400" />
-            <span className="text-sm font-display font-semibold text-flame-400">Citizen Account</span>
+            <User size={14} className="" style={{ color: 'var(--amber-light)' }} className="" />
+            <span className="text-sm font-display font-semibold " style={{ color: 'var(--amber-light)' }} className="">Citizen Account</span>
           </div>
         </div>
 
@@ -172,7 +172,7 @@ export default function Register() {
 
         <p className="text-center text-sm text-white/40 font-body mt-5">
           Already have an account?{' '}
-          <Link to="/login" className="text-flame-400 font-display font-semibold hover:text-flame-300 transition-colors">Sign in</Link>
+          <Link to="/login" className="" style={{ color: 'var(--amber-light)' }} className=" font-display font-semibold hover:text-flame-300 transition-colors">Sign in</Link>
         </p>
       </div>
     </div>

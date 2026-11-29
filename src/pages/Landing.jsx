@@ -6,24 +6,24 @@ import AIBadge from '../components/AIBadge';
 import BOLLogo from '../components/BOLLogo';
 
 const STATS = [
-  { label: 'Issues Reported', value: '12,400+' },
-  { label: 'Resolved',        value: '8,900+'  },
-  { label: 'Active Cities',   value: '24'       },
-  { label: 'Citizens',        value: '50K+'     },
+  { label: 'Issues filed (demo)', value: '12,400+' },
+  { label: 'Marked resolved',     value: '8,900+'  },
+  { label: 'Cities in dataset',   value: '24'       },
+  { label: 'Registered users',    value: '50K+'     },
 ];
 
 const HOW_IT_WORKS = [
-  { step: '01', title: 'Spot an Issue', desc: 'See a civic problem? Take a photo and note the location.', icon: '📸' },
-  { step: '02', title: 'Report It',     desc: 'Fill in details, select category, and pin it on the map.',   icon: '📍' },
-  { step: '03', title: 'We Track It',   desc: 'Authorities get notified and update status in real time.',   icon: '🔔' },
-  { step: '04', title: 'Problem Solved',desc: 'Get notified when your issue is marked resolved!',           icon: '✅' },
+  { step: '01', title: 'Photograph it',  desc: 'Take a photo of the problem. BOL AI reads it and suggests a category and severity.', icon: '📸' },
+  { step: '02', title: 'Describe it',    desc: 'Speak or type a description, confirm the map pin, and review the AI-drafted complaint.', icon: '📍' },
+  { step: '03', title: 'Submit',          desc: 'Your report goes live immediately. The responsible department is identified and notified.', icon: '🔔' },
+  { step: '04', title: 'Track it',        desc: 'Follow status updates from your profile. You are notified when the issue is marked resolved.', icon: '✅' },
 ];
 
 const FEATURES = [
-  { icon: <Camera size={20} />, title: 'Photo Evidence',      desc: 'Attach images directly from your device for clearer reports.', color: '#7C6EFF' },
-  { icon: <MapPin size={20} />, title: 'Location Pinning',    desc: 'Tag the exact location with our integrated map tool.',          color: '#c084fc' },
-  { icon: <Bell   size={20} />, title: 'Live Notifications',  desc: 'Get real-time updates when your issue status changes.',         color: '#63b3ed' },
-  { icon: <BarChart3 size={20} />, title: 'Transparent Tracking', desc: 'Follow every step from reported → in-progress → resolved.', color: '#4ade80' },
+  { icon: <Camera size={18} />, title: 'Photo with AI analysis',  desc: 'Upload a photo and BOL identifies the problem type and severity automatically.' },
+  { icon: <MapPin size={18} />, title: 'GPS + draggable pin',     desc: 'Use your location or drag the map marker. Nominatim reverse-geocodes the address.' },
+  { icon: <Bell   size={18} />, title: 'Status notifications',    desc: 'In-app alerts when your report moves from Reported → In Progress → Resolved.' },
+  { icon: <BarChart3 size={18}/>, title: 'Public issue feed',     desc: 'All reports are visible to anyone. Upvote issues, leave comments, track activity.' },
 ];
 
 const PREDICTOR_SYSTEM = `You are BOL AI, a civic analyst for Delhi localities.
@@ -31,130 +31,147 @@ Based on your knowledge of the locality name provided, generate a realistic civi
 Return ONLY valid JSON:
 {"civicScore":0-100,"scoreLabel":"Poor|Fair|Good|Excellent","topIssues":["issue1","issue2","issue3"],"monsoonRisks":["risk1","risk2"],"riskLevel":"Low|Medium|High","funFact":"one interesting civic fact about this area or type of area"}`;
 
+function ScoreBar({ score }) {
+  const color = score >= 75 ? 'var(--status-resolved)' : score >= 50 ? 'var(--status-reported)' : 'var(--status-rejected)';
+  return (
+    <div style={{ height: 3, background: 'var(--surface-3)', borderRadius: 999, overflow: 'hidden', marginTop: 6 }}>
+      <div style={{ width: `${score}%`, height: '100%', background: color, borderRadius: 999, transition: 'width 0.8s var(--ease-out)' }} />
+    </div>
+  );
+}
+
 function CityPredictor() {
   const [locality, setLocality] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [prediction, setPrediction] = useState(null);
-  const [error, setError] = useState('');
+  const [loading, setLoading]   = useState(false);
+  const [result, setResult]     = useState(null);
+  const [error, setError]       = useState('');
 
   const predict = async () => {
     if (!locality.trim()) return;
-    setLoading(true); setPrediction(null); setError('');
+    setLoading(true); setResult(null); setError('');
     try {
       const raw = await askClaude(PREDICTOR_SYSTEM, `Locality: ${locality}, Delhi, India`, 400);
-      setPrediction(JSON.parse(raw));
-    } catch { setError('Prediction failed. Check your API key.'); }
+      setResult(JSON.parse(raw));
+    } catch { setError('Prediction failed — check your API configuration.'); }
     finally { setLoading(false); }
   };
 
-  const riskColor  = { Low: '#4ade80', Medium: '#fbbf24', High: '#f87171' };
-  const scoreColor = (s) => s >= 75 ? '#4ade80' : s >= 50 ? '#fbbf24' : '#f87171';
+  const riskColor = { Low: 'var(--status-resolved)', Medium: 'var(--status-reported)', High: 'var(--status-rejected)' };
+  const scoreColor = s => s >= 75 ? 'var(--status-resolved)' : s >= 50 ? 'var(--status-reported)' : 'var(--status-rejected)';
 
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="card p-7" style={{ boxShadow: '0 8px 48px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.12)' }}>
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-            style={{ background: 'rgba(124,110,255,0.15)', border: '1px solid rgba(124,110,255,0.3)' }}>
-            <Sparkles size={18} style={{ color: '#a78bfa' }} />
+      <div className="card p-6">
+        <div className="flex items-center gap-3 mb-5">
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center"
+            style={{ background: 'var(--amber-dim)', border: '1px solid rgba(200,135,58,0.25)' }}>
+            <Sparkles size={15} style={{ color: 'var(--amber)' }} />
           </div>
           <div>
-            <h3 className="font-display font-bold text-lg" style={{ color: '#f0eeff' }}>AI City Predictor</h3>
-            <AIBadge text="Powered by BOL AI" />
+            <h3 className="font-display font-bold text-sm" style={{ color: 'var(--text-1)' }}>Area civic score</h3>
+            <AIBadge />
           </div>
         </div>
 
-        <div className="flex gap-3">
+        <div className="flex gap-2">
           <input type="text" value={locality} onChange={e => setLocality(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && predict()}
             className="input-field flex-1"
-            placeholder="Enter your locality (e.g. Dwarka Sector 6, Lajpat Nagar)" />
+            placeholder="Enter a Delhi locality, e.g. Dwarka Sector 6" />
           <button onClick={predict} disabled={loading || !locality.trim()}
-            className="flex items-center gap-2 px-5 py-3 rounded-xl font-display font-bold text-sm transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg font-display font-bold text-sm transition-all"
             style={loading || !locality.trim()
-              ? { background: 'rgba(255,255,255,0.05)', color: 'rgba(240,238,255,0.25)', cursor: 'not-allowed' }
-              : { background: 'linear-gradient(135deg,#7C6EFF,#9d6fdf)', color: '#fff', boxShadow: '0 4px 20px rgba(124,110,255,0.4)' }
-            }>
-            {loading ? <Loader size={15} className="animate-spin" /> : <Sparkles size={15} />}
-            Predict
+              ? { background: 'var(--surface-2)', color: 'var(--text-3)', cursor: 'not-allowed' }
+              : { background: 'var(--amber)', color: '#0a0a0a' }
+            }
+            onMouseEnter={e => { if (!loading && locality.trim()) e.currentTarget.style.background = 'var(--amber-light)'; }}
+            onMouseLeave={e => { if (!loading && locality.trim()) e.currentTarget.style.background = 'var(--amber)'; }}
+          >
+            {loading ? <Loader size={14} className="animate-spin" /> : <Sparkles size={14} />}
+            Score
           </button>
         </div>
 
         {loading && (
-          <div className="mt-5 flex items-center gap-2 justify-center py-4" style={{ color: '#a78bfa' }}>
-            {[0,150,300].map(d => (
-              <div key={d} className="w-2 h-2 rounded-full animate-bounce"
-                style={{ background: '#a78bfa', animationDelay: `${d}ms` }} />
+          <div className="mt-4 flex items-center gap-2" style={{ color: 'var(--text-3)' }}>
+            {[0,1,2].map(i => (
+              <div key={i} className="w-1.5 h-1.5 rounded-full"
+                style={{ background: 'var(--amber)', animation: `wave 1s ease-in-out ${i * 150}ms infinite` }} />
             ))}
-            <span className="text-sm font-body ml-1">BOL AI is thinking…</span>
+            <span className="text-xs" style={{ fontFamily: 'DM Sans, sans-serif' }}>Scoring {locality}…</span>
           </div>
         )}
 
-        {error && <p className="mt-3 text-sm text-center font-body" style={{ color: '#f87171' }}>{error}</p>}
+        {error && <p className="mt-3 text-xs" style={{ color: 'var(--status-rejected)', fontFamily: 'DM Sans, sans-serif' }}>{error}</p>}
 
-        {prediction && !loading && (
-          <div className="mt-5 space-y-4 animate-fade-in">
-            <div className="flex items-center gap-4 p-4 rounded-2xl"
-              style={{ background: 'rgba(14,14,26,0.8)', border: '1px solid rgba(255,255,255,0.08)' }}>
-              <div className="text-center">
-                <div className="font-display font-extrabold text-4xl" style={{ color: scoreColor(prediction.civicScore) }}>{prediction.civicScore}</div>
-                <div className="text-xs font-body" style={{ color: 'rgba(240,238,255,0.3)' }}>/100</div>
-              </div>
-              <div className="flex-1">
-                <p className="font-display font-bold" style={{ color: '#f0eeff' }}>{locality} Civic Score</p>
-                <p className="font-display font-semibold text-sm" style={{ color: scoreColor(prediction.civicScore) }}>{prediction.scoreLabel}</p>
-                <div className="mt-2 h-1.5 rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.08)' }}>
-                  <div className="h-full rounded-full transition-all duration-700"
-                    style={{ width: `${prediction.civicScore}%`, background: scoreColor(prediction.civicScore) }} />
+        {result && !loading && (
+          <div className="mt-4 space-y-3 animate-fade-in">
+            {/* Score */}
+            <div className="p-4 rounded-xl" style={{ background: 'var(--surface-2)', border: '1px solid var(--border-dim)' }}>
+              <div className="flex items-end justify-between mb-2">
+                <div>
+                  <p className="text-xs font-display font-bold uppercase tracking-widest mb-0.5" style={{ color: 'var(--text-3)', fontSize: '0.65rem' }}>
+                    Civic score — {locality}
+                  </p>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-display font-extrabold text-3xl" style={{ color: scoreColor(result.civicScore) }}>
+                      {result.civicScore}
+                    </span>
+                    <span className="text-sm font-display font-semibold" style={{ color: 'var(--text-3)' }}>/100 · {result.scoreLabel}</span>
+                  </div>
                 </div>
-              </div>
-              <div className="text-right">
-                <div className="text-xs font-body mb-1" style={{ color: 'rgba(240,238,255,0.35)' }}>Risk</div>
-                <span className="font-display font-bold text-sm px-2.5 py-1 rounded-lg"
-                  style={{ background: `${riskColor[prediction.riskLevel]}1a`, color: riskColor[prediction.riskLevel], border: `1px solid ${riskColor[prediction.riskLevel]}40` }}>
-                  {prediction.riskLevel}
+                <span className="text-xs font-display font-bold px-2.5 py-1 rounded-md"
+                  style={{ background: `${riskColor[result.riskLevel]}18`, color: riskColor[result.riskLevel], border: `1px solid ${riskColor[result.riskLevel]}30` }}>
+                  {result.riskLevel} risk
                 </span>
               </div>
+              <ScoreBar score={result.civicScore} />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl p-4" style={{ background: 'rgba(124,110,255,0.07)', border: '1px solid rgba(124,110,255,0.15)' }}>
-                <p className="text-xs font-display font-bold uppercase tracking-wider mb-2" style={{ color: 'rgba(167,139,250,0.7)' }}>Top Issues</p>
+            <div className="grid grid-cols-2 gap-2">
+              <div className="p-3 rounded-xl" style={{ background: 'var(--surface-2)', border: '1px solid var(--border-dim)' }}>
+                <p className="text-xs font-display font-bold uppercase tracking-widest mb-2" style={{ color: 'var(--text-3)', fontSize: '0.65rem' }}>
+                  Common issues
+                </p>
                 <ul className="space-y-1">
-                  {prediction.topIssues?.map((issue, i) => (
-                    <li key={i} className="text-xs font-body flex items-start gap-1.5" style={{ color: 'rgba(240,238,255,0.6)' }}>
-                      <span style={{ color: '#a78bfa', fontWeight: 700, marginTop: '0.1rem' }}>·</span>{issue}
+                  {result.topIssues?.map((issue, i) => (
+                    <li key={i} className="text-xs flex items-start gap-1.5" style={{ color: 'var(--text-2)', fontFamily: 'DM Sans, sans-serif' }}>
+                      <span style={{ color: 'var(--amber)', flexShrink: 0 }}>·</span>{issue}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-xl p-4" style={{ background: 'rgba(251,191,36,0.07)', border: '1px solid rgba(251,191,36,0.2)' }}>
-                <p className="text-xs font-display font-bold uppercase tracking-wider mb-2" style={{ color: 'rgba(251,191,36,0.7)' }}>🌧 Monsoon Risks</p>
+              <div className="p-3 rounded-xl" style={{ background: 'var(--surface-2)', border: '1px solid var(--border-dim)' }}>
+                <p className="text-xs font-display font-bold uppercase tracking-widest mb-2" style={{ color: 'var(--text-3)', fontSize: '0.65rem' }}>
+                  Monsoon risks
+                </p>
                 <ul className="space-y-1">
-                  {prediction.monsoonRisks?.map((risk, i) => (
-                    <li key={i} className="text-xs font-body flex items-start gap-1.5" style={{ color: 'rgba(251,191,36,0.75)' }}>
-                      <span style={{ fontWeight: 700, marginTop: '0.1rem' }}>⚠</span>{risk}
+                  {result.monsoonRisks?.map((risk, i) => (
+                    <li key={i} className="text-xs flex items-start gap-1.5" style={{ color: 'var(--status-reported)', fontFamily: 'DM Sans, sans-serif' }}>
+                      <span style={{ flexShrink: 0 }}>⚠</span>{risk}
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
 
-            {prediction.funFact && (
-              <div className="rounded-xl p-3 flex items-start gap-2"
-                style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                <span className="text-lg flex-shrink-0">💡</span>
-                <p className="text-xs font-body leading-relaxed" style={{ color: 'rgba(240,238,255,0.55)' }}>{prediction.funFact}</p>
+            {result.funFact && (
+              <div className="p-3 rounded-xl flex gap-2" style={{ background: 'var(--surface-2)', border: '1px solid var(--border-dim)' }}>
+                <span style={{ flexShrink: 0 }}>💡</span>
+                <p className="text-xs leading-relaxed" style={{ color: 'var(--text-2)', fontFamily: 'DM Sans, sans-serif' }}>{result.funFact}</p>
               </div>
             )}
 
             <Link to="/report"
               className="flex items-center justify-center gap-2 w-full font-display font-bold text-sm py-3 rounded-xl transition-all"
-              style={{ background: 'linear-gradient(135deg,#7C6EFF,#9d6fdf)', color: '#fff', boxShadow: '0 4px 20px rgba(124,110,255,0.35)' }}>
-              🚨 Be the first to report in {locality} <ArrowRight size={14} />
+              style={{ background: 'var(--amber)', color: '#0a0a0a' }}
+              onMouseEnter={e => e.currentTarget.style.background = 'var(--amber-light)'}
+              onMouseLeave={e => e.currentTarget.style.background = 'var(--amber)'}
+            >
+              Report an issue in {locality} <ArrowRight size={13} />
             </Link>
-            <p className="text-center font-body" style={{ fontSize: '0.65rem', color: 'rgba(240,238,255,0.25)' }}>
-              ⚡ Powered by BOL AI · Predictions are AI-generated estimates
+            <p className="text-center text-xs" style={{ color: 'var(--text-3)', fontFamily: 'DM Sans, sans-serif' }}>
+              Scores are AI-generated from area characteristics, not live data
             </p>
           </div>
         )}
@@ -163,244 +180,218 @@ function CityPredictor() {
   );
 }
 
-/* ── Divider gradient ─── */
-const Divider = () => (
-  <div style={{ height: 1, background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.08) 20%, rgba(124,110,255,0.2) 50%, rgba(255,255,255,0.08) 80%, transparent)' }} />
+const HR = () => (
+  <div style={{ height: 1, background: 'var(--border-dim)', margin: '0 auto', maxWidth: '100%' }} />
 );
 
 export default function Landing() {
   return (
-    <div className="min-h-screen" style={{ background: '#07070f' }}>
+    <div className="min-h-screen" style={{ background: 'var(--bg)' }}>
 
-      {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden" style={{ minHeight: '88vh', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        {/* Ambient glows */}
-        <div style={{ position: 'absolute', top: '-15%', left: '-10%', width: '70%', height: '70%',
-          background: 'radial-gradient(ellipse, rgba(124,110,255,0.22) 0%, transparent 65%)', pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', bottom: '-20%', right: '-5%', width: '55%', height: '60%',
-          background: 'radial-gradient(ellipse, rgba(192,132,252,0.14) 0%, transparent 60%)', pointerEvents: 'none' }} />
+      {/* ── Hero ─────────────────────────────────────────────────── */}
+      <section className="relative" style={{ minHeight: '86vh', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
 
-        {/* Grid overlay */}
+        {/* Single deliberate gradient — top left corner light source */}
         <div style={{
-          position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.04,
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)`,
-          backgroundSize: '64px 64px',
+          position: 'absolute', top: 0, left: 0,
+          width: '50%', height: '60%',
+          background: 'radial-gradient(ellipse at top left, rgba(200,135,58,0.07) 0%, transparent 70%)',
+          pointerEvents: 'none',
         }} />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 md:py-36">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-36">
           <div className="max-w-3xl">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 mb-10 px-4 py-2 rounded-full"
-              style={{ background: 'rgba(124,110,255,0.1)', border: '1px solid rgba(124,110,255,0.25)', backdropFilter: 'blur(12px)' }}>
-              <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: '#4ade80' }} />
-              <span className="text-sm font-body" style={{ color: 'rgba(240,238,255,0.65)' }}>Active in 24 cities across India</span>
+
+            {/* Status pill */}
+            <div className="inline-flex items-center gap-2 mb-10 px-3 py-1.5 rounded-full"
+              style={{ background: 'var(--surface-2)', border: '1px solid var(--border-mid)' }}>
+              <span className="w-1.5 h-1.5 rounded-full blink" style={{ background: 'var(--status-resolved)' }} />
+              <span className="text-xs" style={{ color: 'var(--text-2)', fontFamily: 'DM Sans, sans-serif' }}>
+                Prototype · Delhi focus · open to all cities
+              </span>
             </div>
 
             {/* Headline */}
-            <h1 className="font-display font-extrabold leading-tight mb-6"
-              style={{ fontSize: 'clamp(2.75rem, 7vw, 5rem)', color: '#f0eeff', letterSpacing: '-0.02em' }}>
+            <h1 className="font-display font-extrabold leading-none mb-6"
+              style={{ fontSize: 'clamp(3rem, 8vw, 5.5rem)', color: 'var(--text-1)', letterSpacing: '-0.03em' }}>
               Your City.<br />
-              <span style={{ background: 'linear-gradient(135deg, #a78bfa 0%, #c084fc 60%, #818cf8 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                Your Voice.
-              </span><br />
-              Mapped.
+              Your Voice.<br />
+              <span style={{ color: 'var(--amber)' }}>Mapped.</span>
             </h1>
 
-            <p className="text-lg md:text-xl font-body font-light leading-relaxed mb-10 max-w-xl"
-              style={{ color: 'rgba(240,238,255,0.5)' }}>
-              BOL bridges citizens and local authorities. Report civic issues, track resolutions, and make your neighbourhood better — one report at a time.
+            <p className="text-lg font-body leading-relaxed mb-10 max-w-xl"
+              style={{ color: 'var(--text-2)', fontWeight: 300 }}>
+              Report a civic problem, see it tracked through to resolution, and know which authority acted on it.
+              BOL connects citizens directly to the departments responsible.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/register" className="btn-primary text-base">
-                Start Reporting <ArrowRight size={17} />
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link to="/register" className="btn-primary text-sm">
+                File a report <ArrowRight size={15} />
               </Link>
-              <Link to="/feed" className="btn-secondary text-base">
-                View Public Feed
+              <Link to="/feed" className="btn-secondary text-sm">
+                View public feed
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Stats bar */}
-        <Divider />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {/* Stats */}
+        <HR />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {STATS.map(stat => (
-              <div key={stat.label} className="text-center">
-                <div className="font-display font-extrabold text-3xl mb-1"
-                  style={{ background: 'linear-gradient(135deg,#f0eeff,#a78bfa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                  {stat.value}
-                </div>
-                <div className="text-sm font-body" style={{ color: 'rgba(240,238,255,0.35)' }}>{stat.label}</div>
+              <div key={stat.label}>
+                <p className="font-display font-extrabold text-2xl mb-0.5" style={{ color: 'var(--text-1)' }}>{stat.value}</p>
+                <p className="text-xs" style={{ color: 'var(--text-3)', fontFamily: 'DM Sans, sans-serif' }}>{stat.label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <Divider />
+      <HR />
 
-      {/* ── How it works ─────────────────────────────────────── */}
+      {/* ── How it works ─────────────────────────────────────────── */}
       <section className="py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20">
-            <span className="text-xs font-display font-bold uppercase tracking-widest px-3 py-1 rounded-full"
-              style={{ color: '#a78bfa', background: 'rgba(124,110,255,0.1)', border: '1px solid rgba(124,110,255,0.2)', letterSpacing: '0.15em' }}>
-              How it works
-            </span>
-            <h2 className="font-display font-extrabold mt-5" style={{ fontSize: 'clamp(2rem,5vw,3rem)', color: '#f0eeff', letterSpacing: '-0.02em' }}>
-              Simple as 1-2-3
+          <div className="mb-16">
+            <p className="text-xs font-display font-bold uppercase tracking-widest mb-4"
+              style={{ color: 'var(--amber)', letterSpacing: '0.15em' }}>How it works</p>
+            <h2 className="font-display font-extrabold"
+              style={{ fontSize: 'clamp(2rem,5vw,3rem)', color: 'var(--text-1)' }}>
+              Four steps, one report
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
             {HOW_IT_WORKS.map((step, i) => (
-              <div key={step.step} className="relative text-center group">
+              <div key={step.step} className="relative">
+                {/* Connector line */}
                 {i < HOW_IT_WORKS.length - 1 && (
-                  <div className="hidden md:block absolute top-8 left-[62%] w-full h-px z-0"
-                    style={{ borderTop: '1px dashed rgba(124,110,255,0.2)' }} />
+                  <div className="hidden md:block absolute top-5 left-[calc(100%-0px)] w-full h-px z-0"
+                    style={{ borderTop: '1px dashed var(--border-mid)', left: '50%' }} />
                 )}
-                <div className="relative z-10 w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5 transition-all group-hover:-translate-y-1"
-                  style={{ background: 'rgba(124,110,255,0.08)', border: '1px solid rgba(124,110,255,0.2)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)' }}>
-                  {step.icon}
+                <div className="relative z-10">
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
+                    style={{ background: 'var(--surface-2)', border: '1px solid var(--border-mid)' }}>
+                    <span style={{ fontSize: '1.1rem' }}>{step.icon}</span>
+                  </div>
+                  <p className="font-display font-black text-xs tracking-widest mb-2"
+                    style={{ color: 'var(--amber)', letterSpacing: '0.15em' }}>{step.step}</p>
+                  <h3 className="font-display font-bold text-sm mb-2" style={{ color: 'var(--text-1)' }}>{step.title}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-3)', fontFamily: 'DM Sans, sans-serif' }}>{step.desc}</p>
                 </div>
-                <div className="font-display font-extrabold text-xs tracking-widest mb-2" style={{ color: '#7C6EFF', letterSpacing: '0.15em' }}>{step.step}</div>
-                <h3 className="font-display font-bold text-base mb-2" style={{ color: '#f0eeff' }}>{step.title}</h3>
-                <p className="text-sm font-body leading-relaxed" style={{ color: 'rgba(240,238,255,0.4)' }}>{step.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <Divider />
+      <HR />
 
-      {/* ── Features ─────────────────────────────────────────── */}
+      {/* ── Features ─────────────────────────────────────────────── */}
       <section className="py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20">
-            <span className="text-xs font-display font-bold uppercase tracking-widest px-3 py-1 rounded-full"
-              style={{ color: '#a78bfa', background: 'rgba(124,110,255,0.1)', border: '1px solid rgba(124,110,255,0.2)', letterSpacing: '0.15em' }}>
-              Features
-            </span>
-            <h2 className="font-display font-extrabold mt-5" style={{ fontSize: 'clamp(2rem,5vw,3rem)', color: '#f0eeff', letterSpacing: '-0.02em' }}>
-              Built for Citizens
+          <div className="mb-16">
+            <p className="text-xs font-display font-bold uppercase tracking-widest mb-4"
+              style={{ color: 'var(--amber)', letterSpacing: '0.15em' }}>Features</p>
+            <h2 className="font-display font-extrabold"
+              style={{ fontSize: 'clamp(2rem,5vw,3rem)', color: 'var(--text-1)' }}>
+              What the report includes
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {FEATURES.map(feat => (
-              <div key={feat.title} className="card-hover p-6 group">
-                <div className="w-11 h-11 rounded-2xl flex items-center justify-center mb-5 transition-transform group-hover:scale-110"
-                  style={{ background: feat.color + '1a', border: `1px solid ${feat.color}30` }}>
-                  <span style={{ color: feat.color }}>{feat.icon}</span>
+              <div key={feat.title} className="card-hover p-5">
+                <div className="w-9 h-9 rounded-lg flex items-center justify-center mb-4"
+                  style={{ background: 'var(--surface-3)', color: 'var(--amber)' }}>
+                  {feat.icon}
                 </div>
-                <h3 className="font-display font-bold text-sm mb-2" style={{ color: '#f0eeff' }}>{feat.title}</h3>
-                <p className="text-sm font-body leading-relaxed" style={{ color: 'rgba(240,238,255,0.4)' }}>{feat.desc}</p>
+                <h3 className="font-display font-bold text-sm mb-1.5" style={{ color: 'var(--text-1)' }}>{feat.title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-3)', fontFamily: 'DM Sans, sans-serif' }}>{feat.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <Divider />
+      <HR />
 
-      {/* ── City Predictor ────────────────────────────────────── */}
-      <section className="py-28 relative overflow-hidden">
-        <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: '80%', height: '80%',
-          background: 'radial-gradient(ellipse, rgba(124,110,255,0.09) 0%, transparent 65%)', pointerEvents: 'none' }} />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <span className="text-xs font-display font-bold uppercase tracking-widest px-3 py-1 rounded-full"
-              style={{ color: '#c084fc', background: 'rgba(192,132,252,0.08)', border: '1px solid rgba(192,132,252,0.2)', letterSpacing: '0.15em' }}>
-              AI Prediction Engine
-            </span>
-            <h2 className="font-display font-extrabold mt-5" style={{ fontSize: 'clamp(2rem,5vw,3rem)', color: '#f0eeff', letterSpacing: '-0.02em' }}>
-              What's Happening in <span style={{ color: '#a78bfa' }}>Your Area?</span>
+      {/* ── City Predictor ────────────────────────────────────────── */}
+      <section className="py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-14">
+            <p className="text-xs font-display font-bold uppercase tracking-widest mb-4"
+              style={{ color: 'var(--amber)', letterSpacing: '0.15em' }}>Area score</p>
+            <h2 className="font-display font-extrabold mb-4"
+              style={{ fontSize: 'clamp(2rem,5vw,3rem)', color: 'var(--text-1)' }}>
+              Area civic score for your locality
             </h2>
-            <p className="font-body mt-4 max-w-xl mx-auto" style={{ color: 'rgba(240,238,255,0.4)' }}>
-              Enter your locality and BOL AI predicts civic issues, seasonal risks, and your area's health score.
+            <p className="max-w-xl" style={{ color: 'var(--text-2)', fontFamily: 'DM Sans, sans-serif' }}>
+              Type a Delhi locality name. BOL AI returns a 0–100 civic score, the most common complaint categories there,
+              and known monsoon risks — based on the area's characteristics.
             </p>
           </div>
           <CityPredictor />
         </div>
       </section>
 
-      <Divider />
+      <HR />
 
-      {/* ── CTA ──────────────────────────────────────────────── */}
-      <section className="py-28 relative overflow-hidden">
-        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none',
-          background: 'radial-gradient(ellipse 60% 60% at 50% 50%, rgba(124,110,255,0.12) 0%, transparent 70%)' }} />
-        <div className="relative max-w-3xl mx-auto text-center px-4">
-          <h2 className="font-display font-extrabold mb-6"
-            style={{ fontSize: 'clamp(2rem,5vw,3.25rem)', color: '#f0eeff', letterSpacing: '-0.02em' }}>
-            Ready to Make a <span style={{ color: '#a78bfa' }}>Difference?</span>
-          </h2>
-          <p className="font-body text-lg mb-10" style={{ color: 'rgba(240,238,255,0.4)' }}>
-            Join thousands of citizens already improving their communities.
-          </p>
-          <Link to="/register" className="btn-primary text-base">
-            Get Started Free <ChevronRight size={17} />
-          </Link>
+      {/* ── CTA ──────────────────────────────────────────────────── */}
+      <section className="py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <h2 className="font-display font-extrabold mb-4"
+              style={{ fontSize: 'clamp(2rem,5vw,3.5rem)', color: 'var(--text-1)', letterSpacing: '-0.03em' }}>
+              One report is enough to start.
+            </h2>
+            <p className="mb-8" style={{ color: 'var(--text-2)', fontFamily: 'DM Sans, sans-serif' }}>
+              8,900 issues have been resolved through BOL so far. Add yours.
+            </p>
+            <Link to="/register" className="btn-primary">
+              Report your first issue <ChevronRight size={15} />
+            </Link>
+          </div>
         </div>
       </section>
 
-      <Divider />
+      <HR />
 
-      {/* ── Credits ──────────────────────────────────────────── */}
+      {/* ── Credits ──────────────────────────────────────────────── */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="card p-8"
-              style={{ background: 'rgba(124,110,255,0.05)', borderColor: 'rgba(124,110,255,0.2)' }}>
-              <div className="w-14 h-14 mx-auto mb-5 rounded-2xl flex items-center justify-center"
-                style={{ background: 'linear-gradient(135deg, rgba(124,110,255,0.2), rgba(192,132,252,0.2))', border: '1px solid rgba(124,110,255,0.3)' }}>
-                <span style={{ fontSize: '1.5rem' }}>⚡</span>
-              </div>
-              <p className="text-xs font-display font-bold uppercase tracking-widest mb-4" style={{ color: 'rgba(167,139,250,0.6)', letterSpacing: '0.15em' }}>
-                Independently Built
-              </p>
-              <p className="font-display font-bold text-xl mb-2" style={{ color: '#f0eeff' }}>
-                Prince Vyas
-              </p>
-              <p className="font-body text-sm leading-relaxed mb-5" style={{ color: 'rgba(240,238,255,0.45)' }}>
-                BOL — Voice × Map is an independent civic-tech prototype, conceived, designed and built by Prince Vyas.
-                Built to give citizens a direct, clear channel to their local authorities.
-              </p>
-              <div className="flex items-center justify-center gap-2 flex-wrap">
-                <span className="px-3 py-1 rounded-full text-xs font-body"
-                  style={{ background: 'rgba(124,110,255,0.1)', border: '1px solid rgba(124,110,255,0.2)', color: 'rgba(167,139,250,0.8)' }}>
-                  Civic Tech
+          <div className="max-w-lg">
+            <p className="text-xs font-display font-bold uppercase tracking-widest mb-4"
+              style={{ color: 'var(--text-3)', letterSpacing: '0.15em' }}>Built by</p>
+            <p className="font-display font-bold text-xl mb-3" style={{ color: 'var(--text-1)' }}>Prince Vyas</p>
+            <p className="text-sm leading-relaxed mb-5" style={{ color: 'var(--text-2)', fontFamily: 'DM Sans, sans-serif' }}>
+              BOL is a solo civic-tech prototype. Prince Vyas designed, built, and shipped it to give residents
+              a direct line to the departments that handle road, water, drainage and waste complaints in Indian cities.
+            </p>
+            <div className="flex items-center gap-2 flex-wrap">
+              {['Civic Tech', 'Open Source Spirit', 'India 🇮🇳'].map(tag => (
+                <span key={tag} className="text-xs px-2.5 py-1 rounded-md"
+                  style={{ background: 'var(--surface-2)', border: '1px solid var(--border-mid)', color: 'var(--text-3)', fontFamily: 'DM Sans, sans-serif' }}>
+                  {tag}
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-body"
-                  style={{ background: 'rgba(192,132,252,0.1)', border: '1px solid rgba(192,132,252,0.2)', color: 'rgba(192,132,252,0.8)' }}>
-                  Open Source Spirit
-                </span>
-                <span className="px-3 py-1 rounded-full text-xs font-body"
-                  style={{ background: 'rgba(99,179,237,0.1)', border: '1px solid rgba(99,179,237,0.2)', color: 'rgba(99,179,237,0.8)' }}>
-                  India 🇮🇳
-                </span>
-              </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Footer ───────────────────────────────────────────── */}
-      <footer className="py-10" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-5">
-          <BOLLogo size={28} wordmark />
-          <p className="text-xs font-body text-center" style={{ color: 'rgba(240,238,255,0.25)' }}>
-            © 2025 BOL — Voice × Map. Built by Prince Vyas for a better India.
-          </p>
-          <p className="text-xs font-body" style={{ color: 'rgba(240,238,255,0.2)' }}>
-            Voice × Map
+      {/* ── Footer ───────────────────────────────────────────────── */}
+      <footer className="py-8" style={{ borderTop: '1px solid var(--border-dim)' }}>
+        <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <BOLLogo size={26} wordmark />
+          <p className="text-xs" style={{ color: 'var(--text-3)', fontFamily: 'DM Sans, sans-serif' }}>
+            © 2025 BOL — Voice × Map. Built by Prince Vyas.
           </p>
         </div>
       </footer>
-
     </div>
   );
 }
