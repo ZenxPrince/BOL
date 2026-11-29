@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+﻿import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
 import Navbar from './components/Navbar';
 import Toast from './components/Toast';
@@ -23,7 +23,7 @@ function AppContent() {
   const { user } = useApp();
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <div className="min-h-screen bg-[#f7f6f3]">
         <Navbar />
         <main>
@@ -44,7 +44,7 @@ function AppContent() {
         <Toast />
         <AIChatbot />
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
@@ -55,3 +55,4 @@ export default function App() {
     </AppProvider>
   );
 }
+
