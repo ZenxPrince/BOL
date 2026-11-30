@@ -228,14 +228,14 @@ export default function Feed() {
         {filtered.length === 0 ? (
           isFiltered ? (
             <div className="card py-24 text-center">
-              <div className="text-5xl mb-4">ðŸ”</div>
+              <div className="text-5xl mb-4">🔍</div>
               <h3 className="font-display font-bold text-xl text-bol-primary mb-2">No issues found</h3>
               <p className="text-gray-500 font-body text-sm">Try adjusting your filters or search terms</p>
               <button onClick={clearAiFilters} className="mt-4 btn-primary text-sm">Clear Filters</button>
             </div>
           ) : (
             <div className="card py-24 text-center">
-              <div className="text-7xl mb-5">ðŸ™ï¸</div>
+              <div className="text-7xl mb-5">🏙️</div>
               <h3 className="font-display font-extrabold text-2xl text-bol-primary mb-2">No issues yet</h3>
               <p className="text-gray-500 font-body mb-6">Be the first to report a civic issue in your area!</p>
               <Link to="/report" className="btn-primary text-sm inline-flex items-center gap-2">
@@ -252,5 +252,6 @@ export default function Feed() {
     </div>
   );
 }
+
 
 
