@@ -1,4 +1,4 @@
-﻿# BOL â€” Voice-First Civic Reporting | Every Voice Leaves a Mark
+# BOL — Voice-First Civic Reporting | Every Voice Leaves a Mark
 
 <p align="center">
   <strong>Speak. Pin. Report.</strong>
@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://zenxprince.github.io/BOL/"><strong>Live Application</strong></a>
-  Â·
+  ·
   <a href="https://github.com/ZenxPrince/BOL"><strong>Source Repository</strong></a>
 </p>
 
@@ -29,11 +29,11 @@
 
 **BOL** is a solo-engineered civic-tech prototype independently architected, designed, and built from the ground up by **Prince Vyas** to reimagine how citizens document everyday urban infrastructure problems.
 
-From damaged roads and overflowing waste to malfunctioning streetlights and drainage failures, civic issues are effortless to point out in personâ€”yet needlessly frustrating to report through rigid, form-heavy portals.
+From damaged roads and overflowing waste to malfunctioning streetlights and drainage failures, civic issues are effortless to point out in person—yet needlessly frustrating to report through rigid, form-heavy portals.
 
 BOL bridges that gap by fusing **voice-first reporting, client-side NLP simulation, interactive geospatial mapping, community discovery, and administrative triage** into one cohesive web experience.
 
-> **Core philosophy:** Reporting a civic issue should feel as natural as speaking what you seeâ€”not wrestling with a government spreadsheet.
+> **Core philosophy:** Reporting a civic issue should feel as natural as speaking what you see—not wrestling with a government spreadsheet.
 
 ---
 
@@ -50,15 +50,15 @@ Civic infrastructure issues often go unreported for weeks because traditional re
 
 ## The BOL Workflow
 
-### Speak â†’ Structure â†’ Locate â†’ Review â†’ Share
+### Speak → Structure → Locate → Review → Share
 
 | Stage | Interaction |
 | :--- | :--- |
-| **01 â€” Describe** | Capture the civic issue naturally using browser voice input or text. |
-| **02 â€” Structure** | Transform raw speech into a categorized, structured issue report. |
-| **03 â€” Locate** | Pinpoint the exact spot on an interactive map with geolocation and address lookup. |
-| **04 â€” Review** | Inspect, edit, and fine-tune every field before publishing. |
-| **05 â€” Share** | Export, copy, or distribute formatted report details beyond the app. |
+| **01 — Describe** | Capture the civic issue naturally using browser voice input or text. |
+| **02 — Structure** | Transform raw speech into a categorized, structured issue report. |
+| **03 — Locate** | Pinpoint the exact spot on an interactive map with geolocation and address lookup. |
+| **04 — Review** | Inspect, edit, and fine-tune every field before publishing. |
+| **05 — Share** | Export, copy, or distribute formatted report details beyond the app. |
 
 ---
 
@@ -151,27 +151,27 @@ flowchart TD
 
 ```text
 BOL/
-â”œâ”€â”€ public/                     # Static assets and deployment metadata
-â”œâ”€â”€ server/                     # Standalone backend scaffold (decoupled from deployed frontend)
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ components/             # Modular UI components (Navbar, IssueCard, MapPicker, VoiceRecorder)
-â”‚   â”œâ”€â”€ context/                # Centralized application state via React Context (AppContext)
-â”‚   â”œâ”€â”€ lib/                    # Client-side AI rule engine, geocoding helpers, and data schemas
-â”‚   â”œâ”€â”€ pages/
-â”‚   â”‚   â”œâ”€â”€ Landing.jsx         # Product showcase and workflow entry point
-â”‚   â”‚   â”œâ”€â”€ ReportIssue.jsx     # Voice-first reporting and interactive map-pinning studio
-â”‚   â”‚   â”œâ”€â”€ Feed.jsx            # Community issue discovery, search, and multi-criteria filtering
-â”‚   â”‚   â”œâ”€â”€ IssueDetail.jsx     # Full report view, status progression, and community discussion
-â”‚   â”‚   â”œâ”€â”€ AdminDashboard.jsx  # Administrative triage queue and civic summary metrics
-â”‚   â”‚   â”œâ”€â”€ Profile.jsx         # Citizen contribution history and notifications
-â”‚   â”‚   â”œâ”€â”€ Login.jsx           # Prototype user sign-in view
-â”‚   â”‚   â””â”€â”€ Register.jsx        # Prototype user onboarding view
-â”‚   â””â”€â”€ utils/                  # Formatting, report export, and localStorage persistence utilities
-â”œâ”€â”€ Dockerfile                  # Production container specification
-â”œâ”€â”€ docker-compose.yml          # Multi-service container orchestration
-â”œâ”€â”€ nginx.conf                  # Production static asset server configuration
-â”œâ”€â”€ vite.config.js              # Vite bundler and GitHub Pages deployment setup
-â””â”€â”€ package.json                # Project dependencies and build scripts
+├── public/                     # Static assets and deployment metadata
+├── server/                     # Standalone backend scaffold (decoupled from deployed frontend)
+├── src/
+│   ├── components/             # Modular UI components (Navbar, IssueCard, MapPicker, VoiceRecorder)
+│   ├── context/                # Centralized application state via React Context (AppContext)
+│   ├── lib/                    # Client-side AI rule engine, geocoding helpers, and data schemas
+│   ├── pages/
+│   │   ├── Landing.jsx         # Product showcase and workflow entry point
+│   │   ├── ReportIssue.jsx     # Voice-first reporting and interactive map-pinning studio
+│   │   ├── Feed.jsx            # Community issue discovery, search, and multi-criteria filtering
+│   │   ├── IssueDetail.jsx     # Full report view, status progression, and community discussion
+│   │   ├── AdminDashboard.jsx  # Administrative triage queue and civic summary metrics
+│   │   ├── Profile.jsx         # Citizen contribution history and notifications
+│   │   ├── Login.jsx           # Prototype user sign-in view
+│   │   └── Register.jsx        # Prototype user onboarding view
+│   └── utils/                  # Formatting, report export, and localStorage persistence utilities
+├── Dockerfile                  # Production container specification
+├── docker-compose.yml          # Multi-service container orchestration
+├── nginx.conf                  # Production static asset server configuration
+├── vite.config.js              # Vite bundler and GitHub Pages deployment setup
+└── package.json                # Project dependencies and build scripts
 ```
 
 ---
@@ -229,12 +229,23 @@ BOL is an independent civic-tech prototype, not an official government grievance
 
 ## Creator & Origin
 
-**BOL** was conceptualized, architected, designed, and built **independently from scratch by Prince Vyas** for the **Scaler Ã— Wispr Flow â€” India Runs on Voice** hackathon.
+**BOL** was conceptualized, architected, designed, and built **independently from scratch by Prince Vyas** for the **Scaler × Wispr Flow — India Runs on Voice** hackathon.
 
-Every layer of the productâ€”from the voice-first UX and interactive map workflows to the client-side AI rule engine, admin dashboard, and deployment pipelineâ€”was crafted solo as an end-to-end engineering showcase.
+Every layer of the product—from the voice-first UX and interactive map workflows to the client-side AI rule engine, admin dashboard, and deployment pipeline—was crafted solo as an end-to-end engineering showcase.
 
 - **Creator:** [Prince Vyas](https://github.com/ZenxPrince)
 - **Live Application:** [zenxprince.github.io/BOL](https://zenxprince.github.io/BOL/)
 - **Source Code:** [github.com/ZenxPrince/BOL](https://github.com/ZenxPrince/BOL)
 
+---
 
+## License
+
+Distributed under the [MIT License](LICENSE).
+
+---
+
+<p align="center">
+  <strong>BOL — Every voice leaves a mark.</strong><br />
+  <sub>Engineered independently by Prince Vyas.</sub>
+</p>
