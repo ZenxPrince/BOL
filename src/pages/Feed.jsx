@@ -15,7 +15,7 @@ const SORT_OPTIONS = [
 const AI_SEARCH_SYSTEM = `You are a search assistant for a civic issues platform. Parse the natural language query into filter parameters.
 Return ONLY valid JSON:
 {"category":"pothole|garbage|streetlight|water|drainage|road|park|other|null","status":"reported|in-progress|resolved|null","location":"area name or null","minVotes":number or 0,"dateRange":"today|week|month|null","interpretation":"brief human-readable summary of what you understood"}
-Use null for fields not mentioned. Be generous â€” if "pothole" is mentioned, set category to "pothole". If "open" or "unresolved", set status to "reported".`;
+Use null for fields not mentioned. Be generous — if "pothole" is mentioned, set category to "pothole". If "open" or "unresolved", set status to "reported".`;
 
 export default function Feed() {
   const { issues } = useApp();
@@ -135,7 +135,7 @@ export default function Feed() {
                 onChange={e => { setSearch(e.target.value); if (!e.target.value) clearAiFilters(); }}
                 onKeyDown={e => e.key === 'Enter' && handleAiSearch()}
                 className="input-field pl-10 pr-10 h-11"
-                placeholder="AI Search: 'urgent drainage in Dwarka' or 'potholes with 5+ votes'â€¦"
+                placeholder="AI Search: 'urgent drainage in Dwarka' or 'potholes with 5+ votes'…"
               />
               {search && (
                 <button onClick={clearAiFilters} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
