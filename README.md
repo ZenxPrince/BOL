@@ -241,7 +241,7 @@ Every layer of the product—from the voice-first UX and interactive map workflo
 
 ## License
 
-Distributed under the [MIT License](LICENSE).
+Distributed under the [License](LICENSE).
 
 ---
 
