@@ -207,7 +207,7 @@ export default function Landing() {
               style={{ background: 'var(--surface-2)', border: '1px solid var(--border-mid)' }}>
               <span className="w-1.5 h-1.5 rounded-full blink" style={{ background: 'var(--status-resolved)' }} />
               <span className="text-xs" style={{ color: 'var(--text-2)', fontFamily: 'DM Sans, sans-serif' }}>
-                Prototype · Delhi focus · open to all cities
+                Prototype · Gujarat focus · open to all cities
               </span>
             </div>
 
