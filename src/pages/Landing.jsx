@@ -26,7 +26,7 @@ const FEATURES = [
   { icon: <BarChart3 size={18}/>, title: 'Public issue feed',     desc: 'All reports are visible to anyone. Upvote issues, leave comments, track activity.' },
 ];
 
-const PREDICTOR_SYSTEM = `You are BOL AI, a civic analyst for Delhi localities.
+const PREDICTOR_SYSTEM = `You are BOL AI, a civic analyst for Gujarat localities.
 Based on your knowledge of the locality name provided, generate a realistic civic prediction report.
 Return ONLY valid JSON:
 {"civicScore":0-100,"scoreLabel":"Poor|Fair|Good|Excellent","topIssues":["issue1","issue2","issue3"],"monsoonRisks":["risk1","risk2"],"riskLevel":"Low|Medium|High","funFact":"one interesting civic fact about this area or type of area"}`;
@@ -50,7 +50,7 @@ function CityPredictor() {
     if (!locality.trim()) return;
     setLoading(true); setResult(null); setError('');
     try {
-      const raw = await askClaude(PREDICTOR_SYSTEM, `Locality: ${locality}, Delhi, India`, 400);
+      const raw = await askClaude(PREDICTOR_SYSTEM, `Locality: ${locality}, Gujarat, India`, 400);
       setResult(JSON.parse(raw));
     } catch { setError('Prediction failed — check your API configuration.'); }
     finally { setLoading(false); }
@@ -77,7 +77,7 @@ function CityPredictor() {
           <input type="text" value={locality} onChange={e => setLocality(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && predict()}
             className="input-field flex-1"
-            placeholder="Enter a Delhi locality, e.g. Dwarka Sector 6" />
+            placeholder="Enter a Gujarat locality, e.g. Dwarka Sector 6" />
           <button onClick={predict} disabled={loading || !locality.trim()}
             className="flex items-center gap-2 px-4 py-2 rounded-lg font-display font-bold text-sm transition-all"
             style={loading || !locality.trim()
@@ -330,7 +330,7 @@ export default function Landing() {
               Area civic score for your locality
             </h2>
             <p className="max-w-xl" style={{ color: 'var(--text-2)', fontFamily: 'DM Sans, sans-serif' }}>
-              Type a Delhi locality name. BOL AI returns a 0–100 civic score, the most common complaint categories there,
+              Type a Gujarat locality name. BOL AI returns a 0–100 civic score, the most common complaint categories there,
               and known monsoon risks — based on the area's characteristics.
             </p>
           </div>
