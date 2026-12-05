@@ -388,7 +388,7 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <BOLLogo size={26} wordmark />
           <p className="text-xs" style={{ color: 'var(--text-3)', fontFamily: 'DM Sans, sans-serif' }}>
-            © 2025 BOL — Voice × Map. Built by Prince Vyas.
+            © 2026 BOL — Voice × Map. Built by Prince Vyas.
           </p>
         </div>
       </footer>
